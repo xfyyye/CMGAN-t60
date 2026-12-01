@@ -1,6 +1,6 @@
-<!-- Generated from frozen main_zh.md; source sha256: 7a8fce1bfaae5a111faffb880249d182992034e0da07729272aa76dbd180c3ed -->
+<!-- Generated from frozen main_zh.md; source sha256: 59d5be3a472a4c3a5a127c64c0d9379f6eac86c249ac4de3104666ff1dfb6ddf -->
 
-> 对照说明：中文保留冻结主稿原文；每个单元附对应英文。公式与图件共享。以下编辑状态备注为源稿历史工作备注，不属于投稿正文；本轮英文与双语输出已完成同步。
+> 对照说明：中文保留主稿原文；每个单元附对应英文。公式与图件共享。以下编辑状态备注属于工作说明，不进入投稿正文。
 
 <!-- BEGIN U001 source-lines 1-1 -->
 
@@ -10,7 +10,7 @@
 
 **English**
 
-# DACT-KAN: A Denoising-Aided Time–Frequency Conformer with a Fourier-KAN Head for Blind Reverberation Time Estimation
+# DACT-KAN: A Denoising-Aided Time–Frequency Conformer with Fourier-KAN for Blind Reverberation Time Estimation
 
 <!-- END U001 -->
 
@@ -30,8 +30,8 @@
 
 **源稿编辑备注（不进入投稿正文）**
 
-> **本文档为中文精修主稿。** 当前按“中文定稿后再生成英文”的流程修订；英文 `docs/main.tex` 与旧版 `docs/main_bilingual.md` 暂未同步本轮修改。
-> 主模型及表 5 的三组消融采用 seed=42 的训练结果；MLP 对照采用参数量匹配、dropout=0.1 的配置。表 3 保留单任务 KAN 基线（RMSE 111.45 ms）；表 4 和表 6 的主模型结果已统一。
+> **本文档为中文主稿。** `docs/main_bilingual.md` 与 `docs/main.tex` 分别为对应的中英文对照稿与英文 LaTeX 稿。
+> 主模型及表 5 的三组消融采用 seed=42 的训练结果；MLP 对照采用参数量匹配、dropout=0.1 的配置。表 3 保留单任务 KAN 基线（RMSE 111.45 ms）；图 10 和表 6 的主模型结果已统一。
 
 <!-- END U003 -->
 
@@ -57,11 +57,11 @@
 
 **中文原文**
 
-噪声对晚期混响衰减信息的掩蔽增加了盲混响时间（$T_{60}$）估计的难度。本文提出一种基于共享时频 Conformer 的去噪辅助多任务学习框架 DACT-KAN（Denoising-Aided Conformer for T60 Estimation with a Fourier-KAN Head），以 $T_{60}$ 回归为主任务、无噪混响语音重建为辅助任务，两条分支并行读取共享特征并进行端到端联合训练。回归分支通过多统计量池化聚合时频特征，并采用两层傅里叶基 Kolmogorov–Arnold 网络（Fourier-KAN）预测 $T_{60}$。在涵盖仿真与实测房间脉冲响应、已见与未见噪声的四个测试集上，所提模型的均方根误差（RMSE）和平均绝对误差（MAE）均低于三种对比方法，四集平均值分别为 92.32 ms 和 55.08 ms。消融实验表明，在采用相同多层感知机（MLP）回归头的条件下，去噪辅助多任务模型相比单任务模型的平均 RMSE 降低 10.8%；在多任务设置下，Fourier-KAN 回归头相比参数量接近、dropout 概率相同的 MLP 回归头进一步降低平均 RMSE 5.1%。
+噪声对晚期混响衰减信息的掩蔽增加了盲混响时间（$T_{60}$）估计的难度。本文提出一种基于共享时频 Conformer 的去噪辅助多任务学习框架 DACT-KAN（Denoising-Aided Conformer for T60 Estimation with a Fourier-KAN Head），其 $T_{60}$ 回归分支与无噪混响语音重建分支并行读取共享特征，并进行端到端联合训练。回归分支通过多统计量池化聚合时频特征，并采用两层傅里叶基 Kolmogorov–Arnold 网络（Fourier-KAN）预测 $T_{60}$。在涵盖仿真与实测房间脉冲响应、已见与未见噪声的四个测试集上，所提模型的均方根误差（RMSE）和平均绝对误差（MAE）均低于三种对比方法，四集平均值分别为 92.32 ms 和 55.08 ms。消融实验表明，在采用相同多层感知机（MLP）回归头的条件下，去噪辅助多任务模型相比单任务模型的平均 RMSE 降低 10.8%；在多任务设置下，Fourier-KAN 回归头相比参数量接近、dropout 概率相同的 MLP 回归头进一步降低平均 RMSE 5.1%。
 
 **English**
 
-Noise masks information about late reverberation decay, making blind reverberation time ($T_{60}$) estimation more difficult. This paper presents DACT-KAN (Denoising-Aided Conformer for T60 Estimation with a Fourier-KAN Head), a denoising-aided multi-task learning framework based on a shared time–frequency Conformer. The framework uses $T_{60}$ regression as the primary task and reconstruction of noise-free reverberant speech as the auxiliary task. The two branches receive the shared features in parallel and are jointly trained end to end. The regression branch aggregates time–frequency features through multi-statistic pooling and predicts $T_{60}$ using a two-layer Fourier-based Kolmogorov–Arnold network (Fourier-KAN). On four test sets covering simulated and measured room impulse responses and seen and unseen noise, the proposed model achieves lower root mean squared error (RMSE) and mean absolute error (MAE) than the three comparison methods. The corresponding averages across the four test sets are 92.32 ms and 55.08 ms, respectively. Ablation experiments show that, with the same multilayer perceptron (MLP) regression head, denoising-aided multi-task learning reduces the average RMSE by 10.8% relative to single-task learning. In the multi-task setting, the Fourier-KAN regression head achieves a further 5.1% reduction in average RMSE compared with an MLP regression head with a similar number of parameters and the same dropout rate.
+Noise masks information about late reverberation decay, making blind reverberation time ($T_{60}$) estimation more difficult. This paper presents DACT-KAN (Denoising-Aided Conformer for T60 Estimation with a Fourier-KAN Head), a denoising-aided multi-task learning framework based on a shared time–frequency Conformer. Its $T_{60}$ regression and noise-free reverberant speech reconstruction branches receive the shared features in parallel and are jointly trained end to end. The regression branch aggregates time–frequency features through multi-statistic pooling and predicts $T_{60}$ using a two-layer Fourier-based Kolmogorov–Arnold network (Fourier-KAN). On four test sets covering simulated and measured room impulse responses and seen and unseen noise, the proposed model achieves lower root mean squared error (RMSE) and mean absolute error (MAE) than the three comparison methods. The corresponding averages across the four test sets are 92.32 ms and 55.08 ms, respectively. Ablation experiments show that, with the same multilayer perceptron (MLP) regression head, denoising-aided multi-task learning reduces the average RMSE by 10.8% relative to single-task learning. In the multi-task setting, the Fourier-KAN regression head achieves a further 5.1% reduction in average RMSE compared with an MLP regression head with a similar number of parameters and the same dropout rate.
 
 <!-- END U006 -->
 
@@ -395,11 +395,11 @@ Model-based estimators fit the decay rate $\delta$ through linear regression on 
 
 **中文原文**
 
-如图 1 所示，本文构建一个以 $T_{60}$ 估计为主任务、去噪重建为辅助任务的多任务框架。含噪混响语音经短时傅里叶变换（STFT）后，由稠密卷积编码器和两个串联的时频 Conformer 块（TSCB）提取共享时频特征。网络在共享特征处划分为去噪分支和 $T_{60}$ 回归分支，两条分支分别完成频谱重建和混响时间估计。
+如图 1 所示，本文构建一种用于盲 $T_{60}$ 估计的去噪辅助多任务框架。含噪混响语音经短时傅里叶变换（STFT）后，由稠密卷积编码器和时频 Conformer 块（TSCB）提取共享时频特征，再并行输入去噪分支与 $T_{60}$ 回归分支。
 
 **English**
 
-As shown in Fig. 1, we construct a multi-task framework with $T_{60}$ estimation as the primary task and denoising reconstruction as the auxiliary task. The noisy reverberant speech is first transformed using the STFT. Shared time–frequency features are then extracted by a dense convolutional encoder and two cascaded time–frequency Conformer blocks (TSCBs). The network then splits into a denoising branch and a $T_{60}$ regression branch, which perform spectral reconstruction and reverberation time estimation, respectively.
+As shown in Fig. 1, we construct a denoising-aided multi-task framework for blind $T_{60}$ estimation. The noisy reverberant speech is transformed using the STFT, and a dense convolutional encoder and time–frequency Conformer blocks (TSCBs) extract shared features that are fed in parallel to the denoising and $T_{60}$ regression branches.
 
 <!-- END U036 -->
 
@@ -407,7 +407,7 @@ As shown in Fig. 1, we construct a multi-task framework with $T_{60}$ estimation
 
 **中文原文**
 
-去噪分支用幅度掩码与复数残差结构（Cao 等，2022），重建频谱并通过逆短时傅里叶变换（iSTFT）得到去噪语音。该任务以无噪混响语音为重建目标，在去除加性噪声的同时保留混响。$T_{60}$ 分支直接读取共享特征，经统计量池化和 Fourier-KAN 回归头得到混响时间估计。
+去噪分支用幅度掩码与复数残差结构（Cao 等，2022），重建频谱并通过逆短时傅里叶变换（iSTFT）得到去噪语音。该任务以无噪混响语音为重建目标，在去除加性噪声的同时保留混响。$T_{60}$ 分支直接读取共享特征，经多统计量池化和 Fourier-KAN 回归头得到混响时间估计。
 
 **English**
 
@@ -417,7 +417,7 @@ The denoising branch reconstructs the spectrum using magnitude masking and compl
 
 <!-- BEGIN U039 source-lines 88-88 -->
 
-![图 1　整体多任务框架](../figures/ch3/proposed_multitask_framework_v2.png)
+![图 1　整体多任务框架](../figures/ch3/proposed_multitask_framework_v7.png)
 
 *共享图件；中英文图注见下一对应块。 / Shared image; bilingual caption follows.*
 
@@ -427,11 +427,11 @@ The denoising branch reconstructs the spectrum using magnitude masking and compl
 
 **中文原文**
 
-**图 1　所提多任务框架。** 含噪混响语音经 STFT 和共享特征提取网络处理后，分别进入上方的去噪辅助分支与下方的 $T_{60}$ 主任务分支。
+**图 1　所提多任务框架。** 含噪混响语音经 STFT 和共享特征提取网络处理后，分别进入上方的去噪分支与下方的 $T_{60}$ 回归分支。
 
 **English**
 
-**Figure 1. Proposed multi-task framework.** The noisy reverberant speech is first processed using the STFT and the shared feature extraction network. The resulting features are fed in parallel to the upper auxiliary denoising branch and the lower primary $T_{60}$ estimation branch.
+**Figure 1. Proposed multi-task framework.** The noisy reverberant speech is first processed using the STFT and the shared feature extraction network. The resulting features are fed in parallel to the upper denoising branch and the lower $T_{60}$ regression branch.
 
 <!-- END U040 -->
 
@@ -447,15 +447,15 @@ The denoising branch reconstructs the spectrum using magnitude masking and compl
 
 <!-- END U041 -->
 
-<!-- BEGIN U042 source-lines 94-94 -->
+<!-- BEGIN U042 source-lines 92-92 -->
 
 **中文原文**
 
-稠密卷积编码器将含噪混响语音转换为后续时频建模所需的特征，是两个任务共享特征提取网络的输入阶段。对长度为 $L$ 的单通道输入波形 $y[n]$，首先进行能量归一化：
+对长度为 $L$ 的单通道输入波形 $y[n]$，首先进行能量归一化：
 
 **English**
 
-The dense convolutional encoder converts noisy reverberant speech into features for subsequent time–frequency modelling and serves as the input stage of the feature extraction network shared by both tasks. A single-channel input waveform $y[n]$ of length $L$ is first energy-normalised:
+A single-channel input waveform $y[n]$ of length $L$ is first energy-normalised:
 
 <!-- END U042 -->
 
@@ -500,41 +500,17 @@ $$
 
 <!-- END U045 -->
 
-<!-- BEGIN U046 source-lines 115-115 -->
+<!-- BEGIN U046 source-lines 113-113 -->
 
 **中文原文**
 
-编码器采用通道投影、膨胀稠密编码和频率下采样的结构（Cao 等，2022）。如图 2 上方所示，输入首先经过 $1\times1$ 逐点卷积，由三个通道映射至 $C$ 个特征通道，随后接实例归一化与参数化 ReLU（PReLU）激活。该阶段保持时间与频率维度不变，其输出送入膨胀稠密块。
+如图 2 上方所示，编码器依次进行通道投影、膨胀稠密编码与频率下采样（Cao 等，2022），具体卷积配置见表 2。输入首先映射至 $C$ 个特征通道。图 2 下方的稠密块中，每层将块输入与此前各层输出沿通道拼接，生成 $C$ 通道特征，块最终返回最后一层的输出。块内频率膨胀率为 $1$，并通过补零保持时频尺寸。各卷积后接实例归一化与参数化 ReLU（PReLU）。末端卷积仅沿频率轴下采样，得到编码器输出：
 
 **English**
 
-The encoder consists of channel projection, dilated dense encoding, and frequency downsampling (Cao et al., 2022). As shown in the upper part of Fig. 2, a $1\times1$ pointwise convolution first maps the three input channels to $C$ feature channels, followed by instance normalisation and a parametric ReLU (PReLU) activation. This stage preserves the time and frequency dimensions, and its output is passed to a dilated dense block.
+As shown in the upper part of Fig. 2, the encoder performs channel projection, dilated dense encoding and frequency downsampling (Cao et al., 2022); the convolution settings are given in Table 2. The input is first mapped to $C$ feature channels. Within the dense block shown in the lower part of Fig. 2, each layer concatenates the block input and all preceding layer outputs along the channel dimension and produces $C$-channel features. The block returns the output of its final layer. The frequency dilation rate is $1$, and zero-padding preserves the time–frequency dimensions within the block. Each convolution is followed by instance normalisation and a parametric ReLU (PReLU) activation. The final convolution downsamples only along the frequency axis, yielding the encoder output:
 
 <!-- END U046 -->
-
-<!-- BEGIN U047 source-lines 117-117 -->
-
-**中文原文**
-
-膨胀稠密块包含四层 $2\times3$ 卷积，卷积核的两个维度分别对应时间轴和频率轴。四层卷积的时间膨胀率依次为 $1,2,4,8$，频率膨胀率均为 $1$，各层通过补零保持时频尺寸，并在卷积后依次施加实例归一化与 PReLU。每层以块输入和此前各层输出的通道拼接为输入，生成 $C$ 通道特征，供后续层继续使用。稠密块对外输出第四层生成的特征，而累积拼接用于块内部的层间连接。
-
-**English**
-
-The dilated dense block contains four $2\times3$ convolutional layers, with the two kernel dimensions corresponding to time and frequency, respectively. The four layers have temporal dilation rates of $1,2,4,8$, respectively, and a frequency dilation rate of $1$. Zero-padding preserves the time–frequency dimensions, and each convolution is followed by instance normalisation and PReLU. Each layer takes as input the channel-wise concatenation of the block input and all preceding layer outputs, and produces a feature map with $C$ channels for use by subsequent layers. The block returns the features produced by its fourth layer. The concatenated features are used for internal connections between layers.
-
-<!-- END U047 -->
-
-<!-- BEGIN U048 source-lines 119-119 -->
-
-**中文原文**
-
-稠密块输出随后经过 $1\times3$ 卷积，其时间步长为 $1$、频率步长为 $2$，仅沿频率轴下采样，之后接实例归一化与 PReLU。由此得到编码器输出
-
-**English**
-
-The block output then passes through a $1\times3$ convolution with a temporal stride of $1$ and a frequency stride of $2$, downsampling only along the frequency axis. Instance normalisation and PReLU follow this convolution. The encoder output is thus
-
-<!-- END U048 -->
 
 <!-- BEGIN U049 source-lines 121-128 -->
 
@@ -553,7 +529,7 @@ $$
 
 <!-- BEGIN U050 source-lines 131-131 -->
 
-![图 2　稠密卷积编码器](../figures/ch3/denoise_encoder_v6.png)
+![图 2　稠密卷积编码器](../figures/ch3/denoise_encoder_v8.png)
 
 *共享图件；中英文图注见下一对应块。 / Shared image; bilingual caption follows.*
 
@@ -583,39 +559,39 @@ $$
 
 <!-- END U052 -->
 
-<!-- BEGIN U053 source-lines 138-138 -->
+<!-- BEGIN U053 source-lines 132-132 -->
 
 **中文原文**
 
-编码器输出的特征 $\mathbf F^{(0)}\in\mathbb R^{C\times T\times F'}$ 随后送入 $N=2$ 个串联的TSCB。每个 TSCB 由时间 Conformer 和频率 Conformer 依次组成，沿两个轴处理时频特征，并保持输入与输出的维度不变（Cao 等，2022）。
+编码器输出的特征 $\mathbf F^{(0)}\in\mathbb R^{C\times T\times F'}$ 随后送入 $N=2$ 个串联的 TSCB，每个块依次进行时间与频率建模（Cao 等，2022）。
 
 **English**
 
-The encoder output $\mathbf F^{(0)}\in\mathbb R^{C\times T\times F'}$ is then passed through $N=2$ cascaded TSCBs. Each TSCB applies a temporal Conformer followed by a frequency Conformer to process the time–frequency features along the two axes while preserving the input dimensions (Cao et al., 2022).
+The encoder output $\mathbf F^{(0)}\in\mathbb R^{C\times T\times F'}$ is passed through $N=2$ cascaded TSCBs, each performing temporal modelling followed by frequency modelling (Cao et al., 2022).
 
 <!-- END U053 -->
 
-<!-- BEGIN U054 source-lines 140-140 -->
+<!-- BEGIN U054 source-lines 134-134 -->
 
 **中文原文**
 
-如图 3(a) 所示，时间阶段将各频率位置的特征组织为长度为 $T$、特征维度为 $C$ 的序列，由时间 Conformer 处理，再将输出与对应输入逐元素相加。随后，频率阶段在更新后的特征上，按各时间帧重新组织出长度为 $F'$、特征维度为 $C$ 的序列，经频率 Conformer 处理后，同样与对应输入逐元素相加。两个阶段的 Conformer 结构相同、参数独立。频率阶段结束后，特征变换为 $C\times T\times F'$ 的布局，作为当前 TSCB 的输出。
+如图 3(a) 所示，每个 TSCB 先将各频率位置的特征组织为 $T\times C$ 序列，再将更新后的特征按时间帧组织为 $F'\times C$ 序列，分别由时间 Conformer 和频率 Conformer 处理。两阶段的 Conformer 结构相同、参数独立，输出均与对应序列输入逐元素相加。频率阶段结束后，特征恢复为 $C\times T\times F'$ 的布局。
 
 **English**
 
-As shown in Fig. 3(a), the temporal stage arranges the features at each frequency position into a sequence of length $T$ with feature dimension $C$. The temporal Conformer processes this sequence, and its output is added element-wise to the corresponding input. The frequency stage then rearranges the updated features at each time frame into a sequence of length $F'$ with feature dimension $C$. The frequency Conformer processes this sequence, and its output is likewise added element-wise to the corresponding input. The Conformers in the two stages have the same architecture but independent parameters. After the frequency stage, the features are rearranged into a $C\times T\times F'$ layout to form the TSCB output.
+As shown in Fig. 3(a), each TSCB first arranges the features at each frequency position into a $T\times C$ sequence for the temporal Conformer. The updated features are then rearranged at each time frame into an $F'\times C$ sequence for the frequency Conformer. The two Conformers have the same architecture but independent parameters, and each output is added element-wise to its corresponding sequence input. After the frequency stage, the features are restored to the $C\times T\times F'$ layout.
 
 <!-- END U054 -->
 
-<!-- BEGIN U055 source-lines 142-142 -->
+<!-- BEGIN U055 source-lines 136-136 -->
 
 **中文原文**
 
-图 3(b) 进一步展开了单个 Conformer 的内部结构，四个子模块通过残差连接依次更新序列表示（Gulati 等，2020）。对输入序列 $\mathbf Z$，内部计算表示为
+图 3(b) 展示单个 Conformer 的内部结构（Gulati 等，2020）。对输入序列 $\mathbf Z$，其内部计算为
 
 **English**
 
-Figure 3(b) shows the internal structure of a single Conformer in more detail. Its four submodules sequentially update the sequence representation through residual connections (Gulati et al., 2020). For an input sequence $\mathbf Z$, the computation can be written as
+Figure 3(b) shows the internal structure of a single Conformer (Gulati et al., 2020). For an input sequence $\mathbf Z$, the computation is
 
 <!-- END U055 -->
 
@@ -640,45 +616,45 @@ $$
 
 <!-- END U056 -->
 
-<!-- BEGIN U057 source-lines 159-159 -->
+<!-- BEGIN U057 source-lines 153-153 -->
 
 **中文原文**
 
-其中，$\mathrm{FFN}_1$、$\mathrm{FFN}_2$ 为两个采用预归一化的逐位置前馈模块（Swish 激活）。$\mathrm{MHSA}$ 为带 Shaw 式相对位置编码（Shaw 等，2018）的多头自注意力模块。$\mathrm{Conv}$ 为带门控线性单元与批归一化的深度可分离一维卷积模块。多头自注意力和卷积模块前后各设置一个前馈模块，两个前馈残差分支均采用 $1/2$ 的缩放系数，形成 Macaron 式结构。$\mathrm{MHSA}$ 和 $\mathrm{Conv}$ 同样包含各自入口处的层归一化，$\mathrm{LN}_{\mathrm{out}}$ 表示 Conformer 末端的层归一化。
+其中，$\mathrm{FFN}_1$、$\mathrm{FFN}_2$ 为采用预归一化和 Swish 激活的逐位置前馈模块，两个前馈残差分支均以 $1/2$ 缩放，构成 Macaron 式结构。$\mathrm{MHSA}$ 为采用 Shaw 式相对位置编码（Shaw 等，2018）的多头自注意力模块，$\mathrm{Conv}$ 为带门控线性单元与批归一化的深度可分离一维卷积模块。$\mathrm{MHSA}$ 和 $\mathrm{Conv}$ 入口均设置层归一化，$\mathrm{LN}_{\mathrm{out}}$ 表示末端层归一化。
 
 **English**
 
-Here, $\mathrm{FFN}_1$ and $\mathrm{FFN}_2$ are two pre-normalised position-wise feed-forward modules with Swish activations. $\mathrm{MHSA}$ is a multi-head self-attention module with Shaw-style relative positional encoding (Shaw et al., 2018). $\mathrm{Conv}$ is a depthwise separable one-dimensional convolution module with a gated linear unit and batch normalisation. The self-attention and convolution modules are placed between the two feed-forward modules. Both feed-forward residual branches use a scaling factor of $1/2$, forming a Macaron-style structure. The $\mathrm{MHSA}$ and $\mathrm{Conv}$ modules also include layer normalisation at their respective inputs, and $\mathrm{LN}_{\mathrm{out}}$ denotes the final layer normalisation of the Conformer.
+Here, $\mathrm{FFN}_1$ and $\mathrm{FFN}_2$ are pre-normalised position-wise feed-forward modules with Swish activations. Both feed-forward residual branches are scaled by $1/2$, forming a Macaron-style structure. $\mathrm{MHSA}$ is a multi-head self-attention module with Shaw-style relative positional encoding (Shaw et al., 2018), and $\mathrm{Conv}$ is a depthwise separable one-dimensional convolution module with a gated linear unit and batch normalisation. Both $\mathrm{MHSA}$ and $\mathrm{Conv}$ have layer normalisation at their inputs, and $\mathrm{LN}_{\mathrm{out}}$ denotes the final layer normalisation.
 
 <!-- END U057 -->
 
-<!-- BEGIN U058 source-lines 161-161 -->
+<!-- BEGIN U058 source-lines 155-155 -->
 
 **中文原文**
 
-同一内部结构在时间阶段沿时间轴作用，在频率阶段沿频率轴作用。完成上述内部运算与末端归一化后，Conformer 输出再参与图 3(a) 所示的外部残差相加。
+式（8）得到的 Conformer 输出再与对应序列输入进行图 3(a) 所示的外部残差相加。
 
 **English**
 
-The same internal structure operates along the time axis in the temporal stage and along the frequency axis in the frequency stage. After these internal operations and the final layer normalisation, the Conformer output is added element-wise to the stage input through the external residual connection shown in Fig. 3(a).
+The Conformer output from Eq. (8) is then added to the corresponding sequence input through the external residual connection shown in Fig. 3(a).
 
 <!-- END U058 -->
 
-<!-- BEGIN U059 source-lines 163-163 -->
+<!-- BEGIN U059 source-lines 157-157 -->
 
 **中文原文**
 
-经过两个串联的 TSCB 后，得到共享时频特征 $\mathbf F^{(N)}\in\mathbb R^{C\times T\times F'}$，随后并行输入 $T_{60}$ 回归分支（§3.4）和去噪解码分支（§3.5），分别完成混响时间估计与语音重建。
+上述 TSCB 输出共享时频特征 $\mathbf F^{(N)}\in\mathbb R^{C\times T\times F'}$，随后并行输入 $T_{60}$ 回归分支（§3.4）和去噪解码分支（§3.5）。
 
 **English**
 
-The two cascaded TSCBs yield shared time–frequency features $\mathbf F^{(N)}\in\mathbb R^{C\times T\times F'}$. These features are then passed in parallel to the $T_{60}$ regression branch (Section 3.4) and the denoising decoder branch (Section 3.5) for reverberation time estimation and speech reconstruction, respectively.
+The TSCBs produce shared time–frequency features $\mathbf F^{(N)}\in\mathbb R^{C\times T\times F'}$, which are fed in parallel to the $T_{60}$ regression branch (Section 3.4) and the denoising decoder branch (Section 3.5).
 
 <!-- END U059 -->
 
 <!-- BEGIN U060 source-lines 165-165 -->
 
-![图 3　时频 Conformer 块](../figures/ch3/ts_conformer_v8.png)
+![图 3　时频 Conformer 块](../figures/ch3/ts_conformer_v12.png)
 
 *共享图件；中英文图注见下一对应块。 / Shared image; bilingual caption follows.*
 
@@ -688,11 +664,11 @@ The two cascaded TSCBs yield shared time–frequency features $\mathbf F^{(N)}\i
 
 **中文原文**
 
-**图 3　时频 Conformer 块（TSCB）。** (a) 时间与频率 Conformer 依次处理共享特征，两个阶段均具有外部残差连接；(b) 单个 Conformer 内部的前馈、自注意力和卷积模块及其残差连接。时间与频率 Conformer 采用相同结构，但参数独立。
+**图 3　时频 Conformer 块（TSCB）。** (a) 时间与频率 Conformer 依次处理共享特征，两个阶段均具有外部残差连接；(b) 单个 Conformer 内部的前馈、自注意力和卷积模块及其残差连接。时间与频率 Conformer 采用相同结构，但参数独立。$B$ 表示批次大小。
 
 **English**
 
-**Figure 3. Time–frequency Conformer block (TSCB).** (a) The temporal and frequency Conformers process the shared features sequentially, with an external residual connection at each stage. (b) The feed-forward, self-attention, and convolution modules within a single Conformer and their residual connections. The temporal and frequency Conformers have the same architecture but independent parameters.
+**Figure 3. Time–frequency Conformer block (TSCB).** (a) The temporal and frequency Conformers process the shared features sequentially, with an external residual connection at each stage. (b) The feed-forward, self-attention, and convolution modules within a single Conformer and their residual connections. The temporal and frequency Conformers have the same architecture but independent parameters. $B$ denotes the batch size.
 
 <!-- END U061 -->
 
@@ -708,15 +684,15 @@ The two cascaded TSCBs yield shared time–frequency features $\mathbf F^{(N)}\i
 
 <!-- END U062 -->
 
-<!-- BEGIN U063 source-lines 171-171 -->
+<!-- BEGIN U063 source-lines 165-165 -->
 
 **中文原文**
 
-$T_{60}$ 回归分支将共享主干输出的时频特征映射为每个输入样本对应的混响时间估计，其结构如图 4(a) 所示。设共享特征为 $\mathbf F^{(N)}\in\mathbb R^{C\times T\times F'}$，其中 $C$、$T$ 和 $F'$ 分别表示通道数、时间帧数和频率维长度，以下省略批次维度。为获得样本级特征表示，首先沿时间维取平均：
+如图 4(a) 所示，$T_{60}$ 回归分支将共享时频特征映射为每个样本的混响时间估计。对共享特征 $\mathbf F^{(N)}\in\mathbb R^{C\times T\times F'}$（以下省略批次维度），首先沿时间维取平均：
 
 **English**
 
-The $T_{60}$ regression branch maps the time–frequency features from the shared backbone to a reverberation time estimate for each input sample, as shown in Fig. 4(a). Let the shared features be $\mathbf F^{(N)}\in\mathbb R^{C\times T\times F'}$, where $C$, $T$, and $F'$ denote the number of channels, the number of time frames, and the size of the frequency dimension, respectively. The batch dimension is omitted below. To obtain a sample-level feature representation, the features are first averaged along the time dimension:
+As shown in Fig. 4(a), the $T_{60}$ regression branch maps the shared time–frequency features to a reverberation time estimate for each sample. For the shared features $\mathbf F^{(N)}\in\mathbb R^{C\times T\times F'}$, with the batch dimension omitted below, we first average along the time dimension:
 
 <!-- END U063 -->
 
@@ -732,15 +708,15 @@ $$
 
 <!-- END U064 -->
 
-<!-- BEGIN U065 source-lines 179-179 -->
+<!-- BEGIN U065 source-lines 173-173 -->
 
 **中文原文**
 
-得到 $\overline{\mathbf F}\in\mathbb R^{C\times F'}$。随后，在各通道内沿频率维计算均值、最大值和标准差，并将三类统计量拼接为固定维度向量：
+对所得 $\overline{\mathbf F}\in\mathbb R^{C\times F'}$，逐通道计算频率维的均值、最大值与标准差，并拼接为：
 
 **English**
 
-This yields $\overline{\mathbf F}\in\mathbb R^{C\times F'}$. The mean, maximum, and standard deviation are then computed along the frequency dimension within each channel and concatenated into a fixed-dimensional vector:
+For the resulting $\overline{\mathbf F}\in\mathbb R^{C\times F'}$, the mean, maximum and standard deviation are computed along the frequency dimension within each channel and concatenated as
 
 <!-- END U065 -->
 
@@ -800,15 +776,15 @@ where $\mathbf W_{\mathrm p}$ and $\mathbf b_{\mathrm p}$ are the projection par
 
 <!-- END U069 -->
 
-<!-- BEGIN U070 source-lines 205-205 -->
+<!-- BEGIN U070 source-lines 199-199 -->
 
 **中文原文**
 
-KAN 将可学习的一元函数设置在节点之间的连接边上，通过聚合各条边的函数输出构成多维映射（Liu 等，2025）。本文采用傅里叶基参数化这些边函数，构建 Fourier-KAN 回归映射（Li 等，2025）。如图 4(b) 所示，每条连接边对其输入标量进行函数变换，输出节点对所有入边的函数值求和，并加上节点偏置。对于第 $\ell$ 层，其第 $j$ 个节点的聚合结果为
+本文采用傅里叶基参数化 KAN 的可学习一元边函数（Liu 等，2025；Li 等，2025）。如图 4(b) 所示，第 $\ell$ 层的输出节点 $j$ 将入边函数值求和并加上偏置：
 
 **English**
 
-KAN places learnable univariate functions on the edges connecting nodes and constructs a multidimensional mapping by aggregating the function outputs on these edges (Liu et al., 2025). We use Fourier basis functions to parameterise these edge functions and construct a Fourier-KAN regression mapping (Li et al., 2025). As shown in Fig. 4(b), each edge transforms its scalar input, and each output node sums the function values from all incoming edges and adds a node bias. For layer $\ell$, the aggregated value at node $j$ is
+We use Fourier basis functions to parameterise the learnable univariate edge functions of KAN (Liu et al., 2025; Li et al., 2025). As shown in Fig. 4(b), output node $j$ in layer $\ell$ sums the function values from its incoming edges and adds a bias:
 
 <!-- END U070 -->
 
@@ -841,15 +817,15 @@ where $d_{\ell-1}$ and $d_\ell$ are the input and output dimensions of the layer
 
 <!-- END U072 -->
 
-<!-- BEGIN U073 source-lines 220-220 -->
+<!-- BEGIN U073 source-lines 214-214 -->
 
 **中文原文**
 
-图 4(c) 进一步展示了图 4(b) 中高亮边的函数构成。每条边函数均由有限个正弦、余弦基函数加权组合：
+图 4(c) 展示了图 4(b) 中高亮边的傅里叶展开：
 
 **English**
 
-Figure 4(c) shows how the function on the highlighted edge in Fig. 4(b) is constructed. Each edge function is a weighted combination of a finite number of sine and cosine basis functions:
+Figure 4(c) shows the Fourier expansion of the highlighted edge in Fig. 4(b):
 
 <!-- END U073 -->
 
@@ -870,27 +846,27 @@ $$
 
 <!-- END U074 -->
 
-<!-- BEGIN U075 source-lines 233-233 -->
+<!-- BEGIN U075 source-lines 227-227 -->
 
 **中文原文**
 
-其中，$x$ 为该边接收的标量特征，$K_\ell$ 为第 $\ell$ 层的展开阶数，$k=1,\ldots,K_\ell$ 为固定整数阶次；$a_{jik}^{(\ell)}$ 和 $c_{jik}^{(\ell)}$ 分别为余弦项与正弦项的可学习系数。因此，边函数的形状由各基函数的组合系数决定，并随训练过程中系数的更新而调整。
+其中，$x$ 为该边接收的标量特征，$K_\ell$ 为第 $\ell$ 层的展开阶数，$k=1,\ldots,K_\ell$ 为固定整数阶次；$a_{jik}^{(\ell)}$ 和 $c_{jik}^{(\ell)}$ 分别为余弦项与正弦项的可学习系数。
 
 **English**
 
-Here, $x$ is the scalar input to the edge function, and $K_\ell$ is the Fourier expansion order of layer $\ell$. The index $k$ takes the fixed integer values $1,\ldots,K_\ell$. The learnable coefficients $a_{jik}^{(\ell)}$ and $c_{jik}^{(\ell)}$ weight the cosine and sine terms, respectively. The shape of the edge function is therefore determined by these basis coefficients and changes as the coefficients are updated during training.
+Here, $x$ is the scalar input to the edge function, and $K_\ell$ is the Fourier expansion order of layer $\ell$. The index $k$ takes the fixed integer values $1,\ldots,K_\ell$. The learnable coefficients $a_{jik}^{(\ell)}$ and $c_{jik}^{(\ell)}$ weight the cosine and sine terms, respectively.
 
 <!-- END U075 -->
 
-<!-- BEGIN U076 source-lines 235-235 -->
+<!-- BEGIN U076 source-lines 229-229 -->
 
 **中文原文**
 
-回归分支串联两层 Fourier-KAN，每层在完成边函数变换与节点聚合后，依次施加层归一化和 Dropout：
+两层 Fourier-KAN 的输出均依次经过层归一化和 Dropout：
 
 **English**
 
-The regression branch cascades two Fourier-KAN layers. After edge-function transformations and node aggregation, each layer applies layer normalisation followed by dropout:
+The output of each of the two Fourier-KAN layers undergoes layer normalisation followed by dropout:
 
 <!-- END U076 -->
 
@@ -954,7 +930,7 @@ where $\mathbf w_{\mathrm o}$ and $b_{\mathrm o}$ are the output-layer parameter
 
 <!-- BEGIN U081 source-lines 263-263 -->
 
-![图 4　T60 回归分支及 Fourier-KAN 边函数](../figures/ch3/t60_branch_v6.png)
+![图 4　T60 回归分支及 Fourier-KAN 边函数](../figures/ch3/t60_branch_v9.png)
 
 *共享图件；中英文图注见下一对应块。 / Shared image; bilingual caption follows.*
 
@@ -996,15 +972,15 @@ The denoising decoder branch receives the shared time–frequency features $\mat
 
 <!-- END U084 -->
 
-<!-- BEGIN U085 source-lines 271-271 -->
+<!-- BEGIN U085 source-lines 265-265 -->
 
 **中文原文**
 
-该分支采用幅度掩码与复数残差的并行解码结构（Cao 等，2022）。如图 5 所示，两条路径分别通过参数独立的膨胀稠密块处理共享特征，再结合频率方向的子像素上采样与卷积映射，将频率维度由 $F'$ 恢复至 $F$，同时保持时间帧数 $T$ 不变。上方的掩码路径输出单通道实值掩码 $M$，其末端采用逐频率参数化的 PReLU 激活；下方的复数路径输出双通道残差 $\Delta$，两个通道分别对应实部与虚部，输出层不施加激活函数。两条路径的映射表示为
+该分支采用幅度掩码与复数残差的并行解码结构（Cao 等，2022）。如图 5 所示，两路解码器以独立参数将频率维度由 $F'$ 恢复至 $F$，保持时间帧数 $T$ 不变。上方路径输出单通道实值掩码 $M$，末端采用逐频率参数化的 PReLU；下方路径输出分别对应实部与虚部的双通道残差 $\Delta$，输出层不施加激活函数。两路映射为
 
 **English**
 
-This branch uses parallel magnitude-mask and complex-residual decoding paths (Cao et al., 2022). As shown in Fig. 5, the two paths process the shared features using dilated dense blocks with independent parameters. Frequency-axis sub-pixel upsampling and convolutional mappings then restore the frequency dimension from $F'$ to $F$ while preserving the number of time frames $T$. The upper mask path outputs a single-channel real-valued mask $M$ and ends with a PReLU activation parameterised separately for each frequency. The lower complex path outputs a two-channel residual $\Delta$, whose channels correspond to the real and imaginary parts; no activation is applied at its output layer. The two mappings are expressed as
+This branch uses parallel magnitude-mask and complex-residual decoding paths (Cao et al., 2022). As shown in Fig. 5, the two decoders have independent parameters and restore the frequency dimension from $F'$ to $F$ while preserving the number of time frames $T$. The upper path outputs a single-channel real-valued mask $M$ and ends with a PReLU activation parameterised separately for each frequency. The lower path outputs a two-channel residual $\Delta$ for the real and imaginary parts, with no output activation. The two mappings are
 
 <!-- END U085 -->
 
@@ -1037,15 +1013,15 @@ where $\mathcal D_{\mathrm{mask}}$ and $\mathcal D_{\mathrm{complex}}$ denote th
 
 <!-- END U087 -->
 
-<!-- BEGIN U088 source-lines 286-286 -->
+<!-- BEGIN U088 source-lines 280-280 -->
 
 **中文原文**
 
-图 5 右侧展示了两条路径输出的组合方式。掩码首先与输入压缩幅度逐元素相乘，得到掩码调整后的幅度分量 $\hat A=M\odot|\mathbf Y|$，再结合输入相位构成初始复谱。复数路径输出的残差分别叠加到该复谱的实部与虚部，得到
+如图 5 右侧所示，掩码与输入压缩幅度逐元素相乘，得到 $\hat A=M\odot|\mathbf Y|$。将 $\hat A$ 与输入相位重组为初始复谱，再分别叠加实部与虚部残差：
 
 **English**
 
-The right-hand side of Fig. 5 shows how the two path outputs are combined. The mask is first multiplied element-wise by the compressed input magnitude to obtain the masked magnitude $\hat A=M\odot|\mathbf Y|$. This magnitude is then combined with the input phase to form an initial complex spectrum. The residuals from the complex path are then added to the real and imaginary parts of this spectrum, respectively:
+As shown on the right of Fig. 5, the mask is multiplied element-wise by the compressed input magnitude to obtain $\hat A=M\odot|\mathbf Y|$. The masked magnitude is combined with the input phase to form an initial complex spectrum, to which the real and imaginary residuals are added, respectively:
 
 <!-- END U088 -->
 
@@ -1068,15 +1044,15 @@ $$
 
 <!-- END U089 -->
 
-<!-- BEGIN U090 source-lines 301-301 -->
+<!-- BEGIN U090 source-lines 295-295 -->
 
 **中文原文**
 
-其中，$\odot$ 表示逐元素乘法，$\angle\mathbf Y$ 为输入相位。由此得到预测压缩复谱 $\hat{\mathbf Y}=\hat Y_{\mathrm{re}}+j\hat Y_{\mathrm{im}}$：掩码路径对输入幅度分量进行调整，复数残差路径进一步修正重组后的实部与虚部。
+其中，$\odot$ 表示逐元素乘法，$\angle\mathbf Y$ 为输入相位，预测压缩复谱为 $\hat{\mathbf Y}=\hat Y_{\mathrm{re}}+j\hat Y_{\mathrm{im}}$。
 
 **English**
 
-Here, $\odot$ denotes element-wise multiplication, and $\angle\mathbf Y$ is the input phase. This gives the predicted compressed complex spectrum $\hat{\mathbf Y}=\hat Y_{\mathrm{re}}+j\hat Y_{\mathrm{im}}$: the mask path adjusts the input magnitude component, while the complex-residual path further corrects the reconstructed real and imaginary parts.
+Here, $\odot$ denotes element-wise multiplication, $\angle\mathbf Y$ is the input phase, and the predicted compressed complex spectrum is $\hat{\mathbf Y}=\hat Y_{\mathrm{re}}+j\hat Y_{\mathrm{im}}$.
 
 <!-- END U090 -->
 
@@ -1094,7 +1070,7 @@ Both the multiplication and residual addition are performed in the power-compres
 
 <!-- BEGIN U092 source-lines 305-305 -->
 
-![图 5　去噪解码分支及复谱重组](../figures/ch3/denoise_decoder_v4.png)
+![图 5　去噪解码分支及复谱重组](../figures/ch3/denoise_decoder_v6.png)
 
 *共享图件；中英文图注见下一对应块。 / Shared image; bilingual caption follows.*
 
@@ -1190,15 +1166,15 @@ $$
 
 <!-- END U100 -->
 
-<!-- BEGIN U101 source-lines 330-330 -->
+<!-- BEGIN U101 source-lines 324-324 -->
 
 **中文原文**
 
-其中，$\mathcal{L}_{ri}$ 为预测压缩复谱与目标 $\tilde{S}$ 的实部均方误差与虚部均方误差之和，$\mathcal{L}_{mag}$ 为二者幅度的均方误差；$\mathcal{L}_{time}$ 为反压缩及 iSTFT 后的增强波形 $\hat s$ 与归一化目标 $c\,\tilde s$ 之间的平均绝对误差；$\tilde s=s\ast h$ 为无噪混响语音，每条语音的目标与含噪输入共用式 (5) 的归一化系数 $c$；目标压缩复谱 $\tilde{S}$ 由该归一化目标经相同的 STFT 与功率压缩得到。
+其中，$\mathcal{L}_{ri}$ 为预测压缩复谱与目标 $\tilde{S}$ 的实部均方误差与虚部均方误差之和，$\mathcal{L}_{mag}$ 为二者幅度的均方误差；$\mathcal{L}_{time}$ 为反压缩及 iSTFT 后的去噪波形 $\hat s$ 与归一化目标 $c\,\tilde s$ 之间的平均绝对误差。
 
 **English**
 
-Here, $\mathcal{L}_{ri}$ is the sum of the real-part and imaginary-part mean square errors between the predicted compressed complex spectrum and the target $\tilde{S}$, and $\mathcal{L}_{mag}$ is the mean square error between their magnitudes. The time-domain loss $\mathcal{L}_{time}$ is the mean absolute error between the enhanced waveform $\hat s$ and the normalised target $c\,\tilde s$, with $\hat s$ obtained after inverse compression and the iSTFT. The noise-free reverberant speech is $\tilde s=s\ast h$; for each utterance, the target and noisy input share the normalisation coefficient $c$ in Eq. (5). The compressed complex target spectrum $\tilde{S}$ is obtained by applying the same STFT and power-law compression to this normalised target.
+Here, $\mathcal{L}_{ri}$ is the sum of the real-part and imaginary-part mean square errors between the predicted compressed complex spectrum and the target $\tilde{S}$, and $\mathcal{L}_{mag}$ is the mean square error between their magnitudes. The time-domain loss $\mathcal{L}_{time}$ is the mean absolute error between the denoised waveform $\hat s$ and the normalised target $c\,\tilde s$, with $\hat s$ obtained after inverse compression and the iSTFT.
 
 <!-- END U101 -->
 
@@ -1244,11 +1220,11 @@ where $\rho=0.99$, $\varepsilon_{\mathrm{EMA}}=10^{-8}$, and $\operatorname{stop
 
 **中文原文**
 
-上述缩放用于调整两项损失的数值尺度，总损失为
+总损失为
 
 **English**
 
-This scaling adjusts the numerical scales of the two losses. The total loss is
+The total loss is
 
 <!-- END U105 -->
 
@@ -1382,10 +1358,10 @@ The four test sets form a $2\times 2$ design by crossing simulated and measured 
 
 | 测试集 | RIR | 噪声 |
 |---|---|---|
-| test1 | 仿真（image-source 法） | 已见 |
-| test2 | 真实（实测脉冲响应） | 已见 |
-| test3 | 仿真（image-source 法） | 未见 |
-| test4 | 真实（实测脉冲响应） | 未见 |
+| Test 1 | 仿真（image-source 法） | 已见 |
+| Test 2 | 真实（实测脉冲响应） | 已见 |
+| Test 3 | 仿真（image-source 法） | 未见 |
+| Test 4 | 真实（实测脉冲响应） | 未见 |
 
 **English**
 
@@ -1412,21 +1388,21 @@ Figure 6(a) shows the $T_{60}$ distribution of the combined training and validat
 
 <!-- BEGIN U119 source-lines 379-379 -->
 
-![**图 6(a)**　训练池 $T_{60}$ 分布（train + eval，共 45,136 条）](figs/dataset_distribution_train.png)
+![**图 6(a)**　训练集与验证集的 $T_{60}$ 分布（共 45,136 条）](figs/dataset_distribution_train.png)
 
-**中文图示说明：** **图 6(a)**　训练池 $T_{60}$ 分布（train + eval，共 45,136 条）
+**中文图示说明：** **图 6(a)**　训练集与验证集的 $T_{60}$ 分布（共 45,136 条）
 
-**English:** Figure 6(a). $T_{60}$ distribution of the training pool (train + eval; 45,136 samples in total)
+**English:** Figure 6(a). $T_{60}$ distribution of the combined training and validation sets (45,136 samples in total)
 
 <!-- END U119 -->
 
 <!-- BEGIN U120 source-lines 381-381 -->
 
-![**图 6(b)**　测试集 $T_{60}$ 分布：仿真 RIR（test1 + test3）vs 真实 RIR（test2 + test4），各 2,160 条](figs/dataset_distribution_test.png)
+![**图 6(b)**　测试集 $T_{60}$ 分布：仿真 RIR（Test 1 + Test 3）与真实 RIR（Test 2 + Test 4），各 2,160 条](figs/dataset_distribution_test.png)
 
-**中文图示说明：** **图 6(b)**　测试集 $T_{60}$ 分布：仿真 RIR（test1 + test3）vs 真实 RIR（test2 + test4），各 2,160 条
+**中文图示说明：** **图 6(b)**　测试集 $T_{60}$ 分布：仿真 RIR（Test 1 + Test 3）与真实 RIR（Test 2 + Test 4），各 2,160 条
 
-**English:** Figure 6(b). Test-set $T_{60}$ distributions: simulated RIRs (test1 + test3) versus measured RIRs (test2 + test4), with 2,160 samples each
+**English:** Figure 6(b). Test-set $T_{60}$ distributions: simulated RIRs (Test 1 + Test 3) versus measured RIRs (Test 2 + Test 4), with 2,160 samples each
 
 <!-- END U120 -->
 
@@ -1482,11 +1458,11 @@ BERP (Wang et al., 2025) is a general framework for blind room parameter estimat
 
 **中文原文**
 
-DAMTL（Zhang 等，2024）以去噪为辅助任务，通过联合学习去噪重建与 $T_{60}$ 估计提高含噪条件下的估计精度。该方法与本文具有相近的主辅任务设置，是比较去噪辅助多任务框架的直接参照。其归档训练记录采用批大小 16、初始学习率 $5\times10^{-4}$，最多训练 100 个 epoch，并依据验证集 $T_{60}$ 损失选择检查点。
+DAMTL（Zhang 等，2024）以去噪为辅助任务，通过联合学习去噪重建与 $T_{60}$ 估计提高含噪条件下的估计精度。该方法是比较去噪辅助多任务框架的直接参照。其归档训练记录采用批大小 16、初始学习率 $5\times10^{-4}$，最多训练 100 个 epoch，并依据验证集 $T_{60}$ 损失选择检查点。
 
 **English**
 
-DAMTL (Zhang et al., 2024) uses denoising as an auxiliary task and jointly learns denoising reconstruction and $T_{60}$ estimation to improve estimation accuracy in noise. Its primary and auxiliary tasks are similar to ours, making it a baseline for direct comparison of denoising-aided multi-task frameworks. The archived training records for this baseline document a batch size of 16, an initial learning rate of $5\times10^{-4}$, a maximum of 100 epochs, and checkpoint selection based on the validation $T_{60}$ loss.
+DAMTL (Zhang et al., 2024) uses denoising as an auxiliary task and jointly learns denoising reconstruction and $T_{60}$ estimation to improve estimation accuracy in noise. It is a direct baseline for comparison with the proposed denoising-aided multi-task framework. The archived training records for this baseline document a batch size of 16, an initial learning rate of $5\times10^{-4}$, a maximum of 100 epochs, and checkpoint selection based on the validation $T_{60}$ loss.
 
 <!-- END U125 -->
 
@@ -1722,15 +1698,19 @@ Speech inputs are single-channel, 4 s segments sampled at 16 kHz, with $L=64\,00
 
 <!-- END U145 -->
 
-<!-- BEGIN U146 source-lines 441-441 -->
+<!-- BEGIN U146 source-lines 439-441 -->
 
 **中文原文**
 
-DACT-KAN 的模型配置见表 2。表中的 Conformer 配置同时适用于每个 TSCB 中的时间与频率 Conformer。
+表 2 汇总了 DACT-KAN 的主要结构配置及输入、输出维度。$B$ 和 $T$ 分别表示批次大小和时间帧数，四维特征按批次、通道、时间和频率排列。
+
+卷积参数依次为核大小、步长和输出通道数，二维参数按时间、频率顺序排列。子像素上采样项列出核大小和频率上采样倍数 $r$，卷积步长为 $(1,1)$；线性层与 Fourier-KAN 项的首值为输出维度。IN 和 LN 分别表示实例归一化与层归一化。
 
 **English**
 
-Table 2 summarises the model configuration of DACT-KAN. The Conformer settings apply to both the temporal and frequency Conformers within each TSCB.
+Table 2 summarises the main architectural settings and input and output dimensions of DACT-KAN. $B$ and $T$ denote batch size and frame count, respectively. Four-dimensional features follow batch, channel, time and frequency order.
+
+Convolution entries list kernel size, stride and output channels, with time preceding frequency in two-dimensional parameters. Sub-pixel entries list kernel size and frequency upsampling factor $r$, with a convolution stride of $(1,1)$. The first value in Linear and Fourier-KAN entries denotes the output dimension. IN and LN denote instance and layer normalisation, respectively.
 
 <!-- END U146 -->
 
@@ -1738,53 +1718,89 @@ Table 2 summarises the model configuration of DACT-KAN. The Conformer settings a
 
 **中文原文**
 
-**表 2　DACT-KAN 模型配置**
+**表 2　DACT-KAN 的网络结构与配置**
 
 **English**
 
-**Table 2. Model configuration of DACT-KAN.**
+**Table 2. Architecture and configuration of DACT-KAN.**
 
 <!-- END U147 -->
 
-<!-- BEGIN U148 source-lines 445-456 -->
+<!-- BEGIN U148 source-lines 445-471 -->
 
 **中文原文**
 
-| 参数 | 取值 |
-|---|---:|
-| 共享特征通道数 $C$ | 64 |
-| TSCB 数量 | 2 |
-| Conformer 注意力头数 | 4 |
-| Conformer 前馈扩展因子 | 4 |
-| Conformer 一维深度卷积核大小 | 31 |
-| Fourier-KAN 层宽 $(d_0,d_1,d_2)$ | (64,32,16) |
-| Fourier 展开阶数 $(K_1,K_2)$ | (16,8) |
+| 模块 | 层 | 输入维度 | 超参数 | 输出维度 |
+|---|---|---|---|---|
+| 编码器 | 卷积块 | $B\times3\times T\times201$ | $1\times1,(1,1),64$ | $B\times64\times T\times201$ |
+|  | 膨胀稠密块 | $B\times64\times T\times201$ | $2\times3,(1,1),64$ | $B\times64\times T\times201$ |
+|  | 卷积块 | $B\times64\times T\times201$ | $1\times3,(1,2),64$ | $B\times64\times T\times101$ |
+| TSCB $\times2$ | 维度重排 | $B\times64\times T\times101$ | --- | $101B\times T\times64$ |
+|  | 时间 Conformer | $101B\times T\times64$ | --- | $101B\times T\times64$ |
+|  | 维度重排 | $101B\times T\times64$ | --- | $BT\times101\times64$ |
+|  | 频率 Conformer | $BT\times101\times64$ | --- | $BT\times101\times64$ |
+|  | 维度重排 | $BT\times101\times64$ | --- | $B\times64\times T\times101$ |
+| $T_{60}$ 回归 | 时间平均 | $B\times64\times T\times101$ | 沿 $T$ 取均值 | $B\times64\times101$ |
+|  | 多统计量池化 | $B\times64\times101$ | 均值/最大值/标准差；拼接 | $B\times192$ |
+|  | 线性层 + LN | $B\times192$ | $64$ | $B\times64$ |
+|  | Fourier-KAN 1 | $B\times64$ | $32,\ K_1=16$ | $B\times32$ |
+|  | Fourier-KAN 2 | $B\times32$ | $16,\ K_2=8$ | $B\times16$ |
+|  | 线性层 + Sigmoid | $B\times16$ | $1$（归一化） | $B\times1$ |
+| 掩码解码器 | 膨胀稠密块 | $B\times64\times T\times101$ | $2\times3,(1,1),64$ | $B\times64\times T\times101$ |
+|  | 子像素上采样 | $B\times64\times T\times101$ | $1\times3;\ r=2$ | $B\times64\times T\times202$ |
+|  | 卷积块 | $B\times64\times T\times202$ | $1\times2,(1,1),1$ | $B\times1\times T\times201$ |
+|  | 二维卷积 | $B\times1\times T\times201$ | $1\times1,(1,1),1$ | $B\times1\times T\times201$ |
+|  | 逐频率 PReLU | $B\times1\times T\times201$ | $201$ 个斜率 | $B\times1\times T\times201$ |
+| 复数解码器 | 膨胀稠密块 | $B\times64\times T\times101$ | $2\times3,(1,1),64$ | $B\times64\times T\times101$ |
+|  | 子像素上采样 | $B\times64\times T\times101$ | $1\times3;\ r=2$ | $B\times64\times T\times202$ |
+|  | IN + PReLU | $B\times64\times T\times202$ | --- | $B\times64\times T\times202$ |
+|  | 二维卷积 | $B\times64\times T\times202$ | $1\times2,(1,1),2$ | $B\times2\times T\times201$ |
+
+各膨胀稠密块包含四层卷积，时间膨胀率依次为 1、2、4、8；所列尺寸对应整个块的输入与输出。
 
 **English**
 
-| Hyperparameter | Value |
-|---|---:|
-| Shared feature channels $C$ | 64 |
-| Number of TSCBs | 2 |
-| Conformer attention heads | 4 |
-| Conformer feed-forward expansion factor | 4 |
-| Conformer depthwise convolution kernel size | 31 |
-| Fourier-KAN layer widths $(d_0,d_1,d_2)$ | (64,32,16) |
-| Fourier expansion orders $(K_1,K_2)$ | (16,8) |
+| Module | Layer | Input size | Hyperparameters | Output size |
+|---|---|---|---|---|
+| Encoder | Conv. block | $B\times3\times T\times201$ | $1\times1,(1,1),64$ | $B\times64\times T\times201$ |
+|  | Dil. Dense | $B\times64\times T\times201$ | $2\times3,(1,1),64$ | $B\times64\times T\times201$ |
+|  | Conv. block | $B\times64\times T\times201$ | $1\times3,(1,2),64$ | $B\times64\times T\times101$ |
+| TSCB $\times2$ | Reshape | $B\times64\times T\times101$ | --- | $101B\times T\times64$ |
+|  | Time-Conf. | $101B\times T\times64$ | --- | $101B\times T\times64$ |
+|  | Reshape | $101B\times T\times64$ | --- | $BT\times101\times64$ |
+|  | Freq.-Conf. | $BT\times101\times64$ | --- | $BT\times101\times64$ |
+|  | Reshape | $BT\times101\times64$ | --- | $B\times64\times T\times101$ |
+| $T_{60}$ Reg. | Time avg. | $B\times64\times T\times101$ | Mean over $T$ | $B\times64\times101$ |
+|  | Multi-stat. pool. | $B\times64\times101$ | Mean/max/std; concat. | $B\times192$ |
+|  | Linear + LN | $B\times192$ | $64$ | $B\times64$ |
+|  | Fourier-KAN 1 | $B\times64$ | $32,\ K_1=16$ | $B\times32$ |
+|  | Fourier-KAN 2 | $B\times32$ | $16,\ K_2=8$ | $B\times16$ |
+|  | Linear + Sigmoid | $B\times16$ | $1$ (normalised) | $B\times1$ |
+| Mask Dec. | Dil. Dense | $B\times64\times T\times101$ | $2\times3,(1,1),64$ | $B\times64\times T\times101$ |
+|  | Sub-pixel | $B\times64\times T\times101$ | $1\times3;\ r=2$ | $B\times64\times T\times202$ |
+|  | Conv. block | $B\times64\times T\times202$ | $1\times2,(1,1),1$ | $B\times1\times T\times201$ |
+|  | 2D-Conv. | $B\times1\times T\times201$ | $1\times1,(1,1),1$ | $B\times1\times T\times201$ |
+|  | Freq.-PReLU | $B\times1\times T\times201$ | $201$ slopes | $B\times1\times T\times201$ |
+| Complex Dec. | Dil. Dense | $B\times64\times T\times101$ | $2\times3,(1,1),64$ | $B\times64\times T\times101$ |
+|  | Sub-pixel | $B\times64\times T\times101$ | $1\times3;\ r=2$ | $B\times64\times T\times202$ |
+|  | IN + PReLU | $B\times64\times T\times202$ | --- | $B\times64\times T\times202$ |
+|  | 2D-Conv. | $B\times64\times T\times202$ | $1\times2,(1,1),2$ | $B\times2\times T\times201$ |
+
+Dil. Dense denotes a four-layer dilated dense block with temporal dilation rates of 1, 2, 4 and 8; the listed sizes refer to the block input and output.
 
 <!-- END U148 -->
 
-<!-- BEGIN U149 source-lines 458-458 -->
+<!-- BEGIN U149 source-lines 473-475 -->
 
 **中文原文**
 
-Conformer 注意力与前馈模块的 dropout 概率均为 0.2，Fourier-KAN 层间 dropout 概率为 0.1。
+时间与频率 Conformer 均采用 64 维特征、4 个注意力头、前馈扩展因子 4 和大小为 31 的一维深度卷积核。Conformer 注意力与前馈模块的 dropout 概率为 0.2，每层 Fourier-KAN 后的 dropout 概率为 0.1。
 
 Fourier-KAN 各层的正弦和余弦系数采用零均值高斯初始化，标准差为 $1/\sqrt{d_{\ell-1}K_\ell}$，输出偏置初始化为零。去噪损失子权重为 $(w_{ri},w_{mag},w_{time})=(0.1,0.9,0.2)$，主模型的 $T_{60}$ 损失权重设为 $\alpha=0.05$。
 
 **English**
 
-The dropout rate is 0.2 in the Conformer attention and feed-forward modules and 0.1 between the Fourier-KAN layers.
+Both the temporal and frequency Conformers use a feature dimension of 64, four attention heads, a feed-forward expansion factor of 4, and a depthwise one-dimensional convolution kernel size of 31. The dropout rate is 0.2 in the Conformer attention and feed-forward modules and 0.1 after each Fourier-KAN layer.
 
 The sine and cosine coefficients in each Fourier-KAN layer are initialised from a zero-mean Gaussian distribution with standard deviation $1/\sqrt{d_{\ell-1}K_\ell}$, and the output biases are initialised to zero. The denoising loss component weights are $(w_{ri},w_{mag},w_{time})=(0.1,0.9,0.2)$, and the $T_{60}$ loss weight is set to $\alpha=0.05$ for the main model.
 
@@ -1944,11 +1960,11 @@ Table 3 summarises the $T_{60}$ estimation results for each method on the four t
 
 **中文原文**
 
-图 7 比较了各方法在四个测试集、六种 SNR 条件下的估计性能。总体而言，随着 SNR 提高，各方法的 RMSE 呈下降趋势，表明噪声水平是影响 $T_{60}$ 估计精度的重要因素。低 SNR 条件下，各方法的估计误差均较大；在较高 SNR 条件下，误差总体较低。
+图 7 比较了各方法在四个测试集、六种 SNR 条件下的估计性能。总体而言，随着 SNR 提高，各方法的 RMSE 呈下降趋势，表明噪声水平是影响 $T_{60}$ 估计精度的重要因素。
 
 **English**
 
-Figure 7 compares the estimation performance of the methods under six SNR conditions on the four test sets. Overall, RMSE tends to decrease as SNR increases, indicating that noise level is an important factor affecting $T_{60}$ estimation accuracy. All methods have larger estimation errors at low SNRs, whereas errors are generally lower at higher SNRs.
+Figure 7 compares the estimation performance of the methods under six SNR conditions on the four test sets. Overall, RMSE tends to decrease as SNR increases, indicating that noise level is an important factor affecting $T_{60}$ estimation accuracy.
 
 <!-- END U159 -->
 
@@ -2008,39 +2024,39 @@ As shown in Fig. 7(c) and (d), the proposed method achieves the lowest RMSE at e
 
 <!-- END U164 -->
 
-<!-- BEGIN U165 source-lines 516-516 -->
+<!-- BEGIN U165 source-lines 531-531 -->
 
 **中文原文**
 
-图 8 按真实 $T_{60}$ 将各测试集划分为五个区间，比较不同混响条件下的估计误差。各方法的 RMSE 总体上在长混响区间较高，其中 $T_{60}\in[1.3,1.5]$ s 时，四个测试集中的所有方法均取得各自最高的分组 RMSE。本文方法在 $[0.1,0.4)$ s 区间的 RMSE 为 57.1–76.0 ms，在 $[1.3,1.5]$ s 区间增至 205.9–302.5 ms，表明长混响条件仍是当前模型的主要误差来源之一。
+图 8 比较了各方法在不同 $T_{60}$ 真值区间内的估计误差。本文方法在四个测试集的大多数分组中取得低于 BERP、DAMTL 和 noise-aware 的 RMSE。
 
 **English**
 
-Figure 8 compares estimation errors under different reverberation conditions. For each test set, samples are grouped into five intervals of ground-truth $T_{60}$. The RMSEs of the methods are generally higher in the long-reverberation intervals. In particular, at $T_{60}\in[1.3,1.5]$ s, every method reaches its highest RMSE across the five intervals on each of the four test sets. The proposed method has an RMSE of 57.1–76.0 ms in the $[0.1,0.4)$ s interval, increasing to 205.9–302.5 ms in the $[1.3,1.5]$ s interval, indicating that long reverberation remains one of the major sources of estimation error for the current model.
+Figure 8 compares estimation errors across intervals of ground-truth $T_{60}$. The proposed method achieves lower RMSE than BERP, DAMTL, and noise-aware in most intervals across the four test sets.
 
 <!-- END U165 -->
 
-<!-- BEGIN U166 source-lines 518-518 -->
+<!-- BEGIN U166 source-lines 533-533 -->
 
 **中文原文**
 
-本文方法在四个测试集的大多数 $T_{60}$ 分组中取得最低 RMSE。在 $[1.3,1.5]$ s 区间的真实 RIR 条件下，Test 2 中本文方法的 RMSE 为 273.7 ms，而三种对比方法为 463.3–490.7 ms；Test 4 中本文方法为 302.5 ms，对比方法为 402.5–454.5 ms。这些结果表明，本文模型在多数长混响测试条件下仍能降低估计误差，但尚未消除长混响与短混响条件之间的精度差距。
+长混响条件下的绝对估计误差仍然较大。本文方法在 $[0.1,0.4)$ s 区间的 RMSE 为 57.1–76.0 ms，在 $[1.3,1.5]$ s 区间增至 205.9–302.5 ms；三种对比方法也在长混响区间表现出较高的误差。因此，本文方法虽然在多数分组中降低了 RMSE，但长、短混响条件之间的精度差距仍然存在。
 
 **English**
 
-The proposed method achieves the lowest RMSE in most $T_{60}$ intervals across the four test sets. In the $[1.3,1.5]$ s interval with measured RIRs, it achieves an RMSE of 273.7 ms on Test 2, compared with 463.3–490.7 ms for the three comparison methods. On Test 4, the corresponding values are 302.5 ms and 402.5–454.5 ms. These results show that the proposed model reduces estimation error under most long-reverberation test conditions, although it does not eliminate the accuracy gap between long- and short-reverberation conditions.
+Absolute estimation errors remain large under long-reverberation conditions. For the proposed method, RMSE ranges from 57.1 to 76.0 ms in the $[0.1,0.4)$ s interval and increases to 205.9–302.5 ms in the $[1.3,1.5]$ s interval. The three comparison methods also exhibit higher errors in the long-reverberation intervals. Thus, although the proposed method reduces RMSE in most intervals, an accuracy gap remains between long- and short-reverberation conditions.
 
 <!-- END U166 -->
 
-<!-- BEGIN U167 source-lines 520-520 -->
+<!-- BEGIN U167 source-lines 535-535 -->
 
 **中文原文**
 
-进一步比较 RIR 类型，在 $[1.3,1.5]$ s 区间，本文方法在真实 RIR 测试集上的 RMSE 高于相应噪声条件下的仿真 RIR 测试集：已见噪声下为 273.7 ms 与 258.0 ms，未见噪声下为 302.5 ms 与 205.9 ms。其余三种方法在该区间也呈现相同的差异方向，而在较短混响区间，仿真与真实 RIR 之间没有一致的高低关系。因此，结果所反映的困难主要集中在真实 RIR 的长混响条件，不能简单归结为所有真实 RIR 场景都更难。这些比较反映当前测试数据上的性能差异，尚不能单独确定其形成原因。
+按已见与未见噪声分别比较，在 $[1.0,1.3)$ s 和 $[1.3,1.5]$ s 两个区间，四种方法在实测 RIR 测试集上的 RMSE 均高于相应仿真 RIR 测试集。以本文方法为例，在 $[1.3,1.5]$ s 区间，仿真 RIR 测试集 Test 1 和 Test 3 的 RMSE 分别为 258.0 ms 和 205.9 ms，均低于对应的实测 RIR 结果。而在 $[0.1,1.0)$ s 的三个区间，两类 RIR 之间的误差高低关系随方法和测试条件变化。
 
 **English**
 
-Within the $[1.3,1.5]$ s interval, the proposed method has higher RMSE on measured-RIR test sets than on simulated-RIR test sets under the corresponding noise conditions: 273.7 ms versus 258.0 ms for seen noise and 302.5 ms versus 205.9 ms for unseen noise. The other three methods show the same pattern in this interval, whereas no consistent ordering between simulated and measured RIRs is observed in the shorter-reverberation intervals. The difficulty reflected in these results is therefore concentrated in long-reverberation conditions with measured RIRs; it cannot simply be generalised to all measured-RIR scenarios. These comparisons describe performance differences on the current test data and cannot, by themselves, establish their causes.
+Under both seen- and unseen-noise conditions, all four methods have higher RMSE on the measured-RIR test sets than on the corresponding simulated-RIR test sets in the $[1.0,1.3)$ s and $[1.3,1.5]$ s intervals. For example, in the latter interval, the proposed method has RMSEs of 258.0 ms on Test 1 and 205.9 ms on Test 3, both lower than the corresponding measured-RIR results. In the three intervals spanning $[0.1,1.0)$ s, however, the ordering between simulated and measured RIRs varies across methods and test conditions.
 
 <!-- END U167 -->
 
@@ -2064,15 +2080,133 @@ Within the $[1.3,1.5]$ s interval, the proposed method has higher RMSE on measur
 
 <!-- END U169 -->
 
+<!-- BEGIN U190 source-lines 541-541 -->
+
+**中文原文**
+
+### 5.4 房间案例分析
+
+**English**
+
+### 5.4 Case Study
+
+<!-- END U190 -->
+
+<!-- BEGIN U191 source-lines 543-543 -->
+
+**中文原文**
+
+为考察固定 RIR 条件下的估计误差分布，选取三个仿真 RIR 和三个实测 RIR 案例，分别覆盖较短、中等与较长混响，案例信息见表 4。每个案例固定一条 RIR，保留其对应的全部现有配对测试样本，共 84 条含噪混响样本，比较本文方法与 BERP、DAMTL 和 noise-aware。误差定义为估计值减去参考值，正值表示高估，负值表示低估。
+
+**English**
+
+To examine estimation error distributions for individual RIRs, we select three simulated and three measured RIR cases spanning shorter, intermediate, and longer reverberation times. The cases are listed in Table 4. Each case uses one fixed RIR and all its available paired test samples, giving 84 noisy reverberant samples in total. We compare the proposed method with BERP, DAMTL, and noise-aware. Error is defined as the estimate minus the reference value, so positive and negative errors indicate overestimation and underestimation, respectively.
+
+<!-- END U191 -->
+
+<!-- BEGIN U192 source-lines 545-545 -->
+
+**中文原文**
+
+**表 4　所选案例的 RIR 与样本信息**
+
+**English**
+
+**Table 4. RIR and sample information for the selected cases.**
+
+<!-- END U192 -->
+
+<!-- BEGIN U193 source-lines 547-554 -->
+
+**中文原文**
+
+| 编号 | RIR 类型 | 来源及场景 | 参考 $T_{60}$（s） | 样本数 |
+|---|---|---|---:|---:|
+| Room 1 | 仿真 | ACE_sim | 0.207 | 15 |
+| Room 2 | 仿真 | ACE_sim | 0.673 | 11 |
+| Room 3 | 仿真 | ACE_sim | 1.372 | 16 |
+| Room 4 | 实测 | AIR，会议室 | 0.303 | 13 |
+| Room 5 | 实测 | RWCP，会议室测量组 | 0.638 | 18 |
+| Room 6 | 实测 | AIR，楼梯间 | 1.133 | 11 |
+
+**English**
+
+| Room | RIR type | Source and scene | Reference $T_{60}$ (s) | Samples |
+|---|---|---|---:|---:|
+| Room 1 | Simulated | ACE_sim | 0.207 | 15 |
+| Room 2 | Simulated | ACE_sim | 0.673 | 11 |
+| Room 3 | Simulated | ACE_sim | 1.372 | 16 |
+| Room 4 | Measured | AIR, meeting room | 0.303 | 13 |
+| Room 5 | Measured | RWCP, meeting-room measurement group | 0.638 | 18 |
+| Room 6 | Measured | AIR, stairway | 1.133 | 11 |
+
+<!-- END U193 -->
+
+<!-- BEGIN U194 source-lines 556-556 -->
+
+**中文原文**
+
+注：Room 1–6 为本文案例编号，每个案例采用一条固定 RIR。样本数为对应的含噪混响测试样本数，各方法使用相同样本。
+
+**English**
+
+Note: Room 1–6 are case identifiers used in this study. Each case uses one fixed RIR. Counts refer to the corresponding noisy reverberant test samples; all methods use the same samples within each case.
+
+<!-- END U194 -->
+
+<!-- BEGIN U195 source-lines 558-558 -->
+
+**中文原文**
+
+图 9 给出了各案例的有符号误差及相对误差分布。在这六个选定案例中，本文方法的 RMSE 和 MAE 均低于三种对比方法，箱体的四分位距也均更小，误差中位数更接近零。这些结果表明，在所选固定 RIR 条件下，本文方法减小了估计误差，且误差分布更集中。
+
+**English**
+
+Figure 9 shows the signed and relative error distributions for each case. In these six selected cases, the proposed method achieves lower RMSE and MAE than the three comparison methods. Its boxes also have smaller interquartile ranges, and its error medians are closer to zero. These results show lower estimation errors and more concentrated error distributions for the selected fixed RIRs.
+
+<!-- END U195 -->
+
+<!-- BEGIN U196 source-lines 560-560 -->
+
+**中文原文**
+
+在两个长混响案例 Room 3 和 Room 6 中，四种方法的误差中位数均为负，表明这些条件下仍存在低估。本文方法在 Room 3（参考 $T_{60}=1.372$ s）和 Room 6（参考 $T_{60}=1.133$ s）中的误差中位数分别为 −59.50 ms 和 −257.00 ms。对于 Room 6，本文方法的 RMSE 为 286.44 ms，低于三种对比方法的 294.19–333.16 ms，但仍存在较大的负偏差。因此，这些案例中的误差降低尚未消除长混响条件下的低估。
+
+**English**
+
+For the two long-reverberation cases, Rooms 3 and 6, all four methods have negative error medians, indicating underestimation under these conditions. The proposed method has median errors of $-59.50$ ms for Room 3, with a reference $T_{60}$ of 1.372 s, and $-257.00$ ms for Room 6, with a reference $T_{60}$ of 1.133 s. For Room 6, its RMSE is 286.44 ms, compared with 294.19–333.16 ms for the three comparison methods. A large negative bias remains, however. Thus, the improvements in these cases do not eliminate underestimation under long-reverberation conditions.
+
+<!-- END U196 -->
+
+<!-- BEGIN U197 source-lines 562-562 -->
+
+![图 9　六个选定 RIR 案例的 T60 估计误差分布](figs/ch5_curves/case_study_boxplot_v2.png)
+
+*共享图件；中英文图注见下一对应块。 / Shared image; bilingual caption follows.*
+
+<!-- END U197 -->
+
+<!-- BEGIN U198 source-lines 564-564 -->
+
+**中文原文**
+
+**图 9　六个选定 RIR 案例的 $T_{60}$ 估计误差分布。** (a) 有符号误差，单位为 ms；(b) 相对误差，定义为 $100(\hat T_{60}-T_{60})/T_{60}$，以百分比表示。正值表示高估，负值表示低估。箱体表示第 25 至第 75 百分位数，箱内横线为中位数，须线延伸至最小值和最大值。各案例的样本数见表 4。
+
+**English**
+
+**Figure 9. $T_{60}$ estimation error distributions for six selected RIR cases.** (a) Signed error in ms. (b) Relative error, defined as $100(\hat T_{60}-T_{60})/T_{60}$ and expressed as a percentage. Positive and negative values indicate overestimation and underestimation, respectively. Boxes span the 25th to 75th percentiles, horizontal lines indicate medians, and whiskers extend to the minimum and maximum values. Sample counts are listed in Table 4.
+
+<!-- END U198 -->
+
 <!-- BEGIN U170 source-lines 526-526 -->
 
 **中文原文**
 
-### 5.4 消融实验
+### 5.5 消融实验
 
 **English**
 
-### 5.4 Ablation Experiments
+### 5.5 Ablation Experiments
 
 <!-- END U170 -->
 
@@ -2080,49 +2214,31 @@ Within the $[1.3,1.5]$ s interval, the proposed method has higher RMSE on measur
 
 **中文原文**
 
-**$T_{60}$ 损失权重敏感性分析。** 表 4 比较不同 $T_{60}$ 损失权重 $\alpha$ 下的估计性能。在所考察的六个取值中，$\alpha=0.05$ 取得最低的平均 RMSE 和 MAE，分别为 92.32 ms 和 55.08 ms。进一步将 $\alpha$ 减小至 0.02 或 0.01，RMSE 分别升至 102.83 ms 和 95.65 ms，表明减小 $T_{60}$ 损失的相对权重并不总能改善估计性能。引入去噪辅助任务本身的效果由表 5 的逐步消融进一步检验。
+**$T_{60}$ 损失权重敏感性分析。** 图 10 比较不同 $T_{60}$ 损失权重 $\alpha$ 下的估计性能。在所考察的六个取值中，$\alpha=0.05$ 取得最低的平均 RMSE 和 MAE，分别为 92.32 ms 和 55.08 ms。进一步将 $\alpha$ 减小至 0.02 或 0.01，RMSE 分别升至 102.83 ms 和 95.65 ms，表明减小 $T_{60}$ 损失的相对权重并不总能改善估计性能。引入去噪辅助任务本身的效果由表 5 的逐步消融进一步检验。
 
 **English**
 
-**Sensitivity to the $T_{60}$ loss weight.** Table 4 compares estimation performance for different values of the $T_{60}$ loss weight $\alpha$. Among the six values examined, $\alpha=0.05$ achieves the lowest average RMSE and MAE, at 92.32 ms and 55.08 ms, respectively. Further decreasing $\alpha$ to 0.02 or 0.01 increases the RMSE to 102.83 ms and 95.65 ms, respectively. Thus, reducing the relative weight of the $T_{60}$ loss does not consistently improve estimation performance. The effect of introducing the denoising auxiliary task itself is further examined through the stepwise ablation in Table 5.
+**Sensitivity to the $T_{60}$ loss weight.** Figure 10 compares estimation performance for different values of the $T_{60}$ loss weight $\alpha$. Among the six values examined, $\alpha=0.05$ achieves the lowest average RMSE and MAE, at 92.32 ms and 55.08 ms, respectively. Further decreasing $\alpha$ to 0.02 or 0.01 increases the RMSE to 102.83 ms and 95.65 ms, respectively. Thus, reducing the relative weight of the $T_{60}$ loss does not consistently improve estimation performance. The effect of introducing the denoising auxiliary task itself is further examined through the stepwise ablation in Table 5.
 
 <!-- END U171 -->
 
-<!-- BEGIN U172 source-lines 530-530 -->
+<!-- BEGIN U172 source-lines 529-529 -->
 
-**中文原文**
+![图 10　不同 T60 损失权重下的 RMSE 和 MAE](figs/ch5_curves/t60_weight_sensitivity_v1.png)
 
-**表 4　$T_{60}$ 损失权重敏感性分析（四个测试集平均）**
-
-**English**
-
-**Table 4. Sensitivity to the $T_{60}$ loss weight (average over Tests 1–4).**
+*共享图件；中英文图注见下一对应块。 / Shared image; bilingual caption follows.*
 
 <!-- END U172 -->
 
-<!-- BEGIN U173 source-lines 532-540 -->
+<!-- BEGIN U173 source-lines 531-531 -->
 
 **中文原文**
 
-| $T_{60}$ 损失权重 $\alpha$ | RMSE (ms) ↓ | MAE (ms) ↓ |
-|---:|---:|---:|
-| 0.01 | 95.65 | 61.78 |
-| 0.02 | 102.83 | 67.24 |
-| **0.05** | **92.32** | **55.08** |
-| 0.10 | 97.79 | 57.95 |
-| 0.30 | 107.10 | 64.28 |
-| 1.00 | 109.90 | 67.16 |
+**图 10　$T_{60}$ 损失权重敏感性分析。** 各点为相应指标在四个测试集上的算术均值，RMSE 和 MAE 的单位均为 ms。横轴采用对数刻度。
 
 **English**
 
-| $T_{60}$ loss weight $\alpha$ | RMSE (ms) ↓ | MAE (ms) ↓ |
-|---:|---:|---:|
-| 0.01 | 95.65 | 61.78 |
-| 0.02 | 102.83 | 67.24 |
-| **0.05** | **92.32** | **55.08** |
-| 0.10 | 97.79 | 57.95 |
-| 0.30 | 107.10 | 64.28 |
-| 1.00 | 109.90 | 67.16 |
+**Figure 10. Sensitivity to the $T_{60}$ loss weight.** Each point is the arithmetic mean of the corresponding metric over the four test sets. RMSE and MAE are in ms. The horizontal axis is on a logarithmic scale.
 
 <!-- END U173 -->
 
@@ -2142,7 +2258,7 @@ Within the $[1.3,1.5]$ s interval, the proposed method has higher RMSE on measur
 
 **中文原文**
 
-**表 5　多任务训练与回归头设计消融（test1–test4 平均；RMSE/MAE 单位 ms）**
+**表 5　多任务训练与回归头设计消融（四个测试集平均；RMSE/MAE 单位 ms）**
 
 **English**
 
@@ -2226,11 +2342,11 @@ The head parameter counts in Table 5 include all trainable parameters within eac
 
 **中文原文**
 
-### 5.5 去噪结果
+### 5.6 去噪结果
 
 **English**
 
-### 5.5 Denoising Results
+### 5.6 Denoising Results
 
 <!-- END U181 -->
 
@@ -2262,7 +2378,7 @@ Table 6 compares denoising quality at $\alpha=1$ and at the main model's setting
 
 **中文原文**
 
-| 配置 | PESQ ↑ | STOI ↑ | SI-SDR (dB) ↑ | ΔSI-SDR |
+| 配置 | PESQ ↑ | STOI ↑ | SI-SDR (dB) ↑ | ΔSI-SDR (dB) |
 |---|---|---|---|---|
 | 含噪输入 | 2.721 | 0.847 | 15.91 | — |
 | $\alpha=1$ | 3.178 | 0.907 | 19.79 | +3.88 |
@@ -2270,7 +2386,7 @@ Table 6 compares denoising quality at $\alpha=1$ and at the main model's setting
 
 **English**
 
-| Configuration | PESQ ↑ | STOI ↑ | SI-SDR (dB) ↑ | ΔSI-SDR |
+| Configuration | PESQ ↑ | STOI ↑ | SI-SDR (dB) ↑ | ΔSI-SDR (dB) |
 |---|---|---|---|---|
 | Noisy input | 2.721 | 0.847 | 15.91 | — |
 | $\alpha=1$ | 3.178 | 0.907 | 19.79 | +3.88 |
@@ -2282,11 +2398,11 @@ Table 6 compares denoising quality at $\alpha=1$ and at the main model's setting
 
 **中文原文**
 
-主模型相比含噪输入获得 +0.76 PESQ、+0.08 STOI 和 +5.30 dB SI-SDR 的提升。结合表 4，$\alpha=0.05$ 相比 $\alpha=1$ 同时获得更低的 $T_{60}$ 估计误差和更高的去噪指标。在这两个权重设置的比较中，估计精度的改善并未伴随去噪质量下降。
+主模型相比含噪输入获得 +0.76 PESQ、+0.08 STOI 和 +5.30 dB SI-SDR 的提升。结合图 10，$\alpha=0.05$ 相比 $\alpha=1$ 同时获得更低的 $T_{60}$ 估计误差和更高的去噪指标。在这两个权重设置的比较中，估计精度的改善并未伴随去噪质量下降。
 
 **English**
 
-Relative to the noisy input, the main model improves PESQ by +0.76, STOI by +0.08, and SI-SDR by +5.30 dB. Together with Table 4, these results show that $\alpha=0.05$ yields both lower $T_{60}$ estimation error and higher denoising scores than $\alpha=1$. Thus, between these two weight settings, the improvement in estimation accuracy is not accompanied by a reduction in denoising quality.
+Relative to the noisy input, the main model improves PESQ by +0.76, STOI by +0.08, and SI-SDR by +5.30 dB. Together with Fig. 10, these results show that $\alpha=0.05$ yields both lower $T_{60}$ estimation error and higher denoising scores than $\alpha=1$. Thus, between these two weight settings, the improvement in estimation accuracy is not accompanied by a reduction in denoising quality.
 
 <!-- END U185 -->
 
@@ -2312,11 +2428,11 @@ Relative to the noisy input, the main model improves PESQ by +0.76, STOI by +0.0
 
 **中文原文**
 
-本文提出一个面向盲 $T_{60}$ 估计的多任务学习框架，以 $T_{60}$ 回归为主任务、去噪重建为辅助任务，共享时频 Conformer 特征提取网络，并采用 Fourier-KAN 回归头进行 $T_{60}$ 估计。在四个测试集上，所提模型取得平均 RMSE 92.32 ms，相比单任务 Fourier-KAN 基线降低 17.2%，并优于 BERP、DAMTL 和 noise-aware 等对比方法。消融实验表明，去噪辅助多任务训练使 MLP 模型的平均 RMSE 降低 10.8%；在此基础上，采用参数量接近、dropout 概率相同的 Fourier-KAN 回归头进一步降低 5.1%。权重敏感性分析进一步表明，联合训练的估计性能受到 $T_{60}$ 损失权重的影响，在所考察的取值中，$\alpha=0.05$ 表现最好。
+本文提出一个面向盲 $T_{60}$ 估计的去噪辅助多任务学习框架，联合学习 $T_{60}$ 回归与去噪重建，共享时频 Conformer 特征提取网络，并采用 Fourier-KAN 回归头进行 $T_{60}$ 估计。在四个测试集上，所提模型取得平均 RMSE 92.32 ms，相比单任务 Fourier-KAN 基线降低 17.2%，并优于 BERP、DAMTL 和 noise-aware 等对比方法。消融实验表明，去噪辅助多任务训练使 MLP 模型的平均 RMSE 降低 10.8%；在此基础上，采用参数量接近、dropout 概率相同的 Fourier-KAN 回归头进一步降低 5.1%。权重敏感性分析进一步表明，联合训练的估计性能受到 $T_{60}$ 损失权重的影响，在所考察的取值中，$\alpha=0.05$ 表现最好。
 
 **English**
 
-This paper presents a multi-task learning framework for blind $T_{60}$ estimation, with $T_{60}$ regression as the primary task and denoising reconstruction as the auxiliary task. The tasks share a time–frequency Conformer feature extraction network, and a Fourier-KAN regression head estimates $T_{60}$. Across the four test sets, the proposed model achieves an average RMSE of 92.32 ms, 17.2% lower than that of the single-task Fourier-KAN baseline. It also outperforms comparison methods including BERP, DAMTL, and noise-aware. Ablation experiments show that denoising-aided multi-task training reduces the MLP model's average RMSE by 10.8% relative to single-task training. Under this multi-task setting, replacing the MLP regression head with a Fourier-KAN head that has a similar parameter count and the same dropout rate further reduces average RMSE by 5.1%. The sensitivity analysis further shows that estimation performance under joint training depends on the $T_{60}$ loss weight, with $\alpha=0.05$ performing best among the values examined.
+This paper presents a denoising-aided multi-task learning framework for blind $T_{60}$ estimation that jointly learns $T_{60}$ regression and denoising reconstruction. The tasks share a time–frequency Conformer feature extraction network, and a Fourier-KAN regression head estimates $T_{60}$. Across the four test sets, the proposed model achieves an average RMSE of 92.32 ms, 17.2% lower than that of the single-task Fourier-KAN baseline. It also outperforms comparison methods including BERP, DAMTL, and noise-aware. Ablation experiments show that denoising-aided multi-task training reduces the MLP model's average RMSE by 10.8% relative to single-task training. Under this multi-task setting, replacing the MLP regression head with a Fourier-KAN head that has a similar parameter count and the same dropout rate further reduces average RMSE by 5.1%. The sensitivity analysis further shows that estimation performance under joint training depends on the $T_{60}$ loss weight, with $\alpha=0.05$ performing best among the values examined.
 
 <!-- END U188 -->
 

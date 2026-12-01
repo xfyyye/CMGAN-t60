@@ -1,0 +1,106 @@
+{
+  "source": "/Users/xiexinni/CMGAN-t60/docs/main_zh.md",
+  "source_sha256": "b6ce16bfe956856899756b35bcac7f5bdc3bc5d55283e7fc7fd31a840d964d7f",
+  "source_table": 4,
+  "aggregation": "Arithmetic mean of each metric over Tests 1–4, as reported in the current manuscript.",
+  "unit": "ms",
+  "rows": [
+    {
+      "alpha": 0.01,
+      "rmse_ms": 95.65,
+      "mae_ms": 61.78,
+      "source_cells": [
+        "0.01",
+        "95.65",
+        "61.78"
+      ]
+    },
+    {
+      "alpha": 0.02,
+      "rmse_ms": 102.83,
+      "mae_ms": 67.24,
+      "source_cells": [
+        "0.02",
+        "102.83",
+        "67.24"
+      ]
+    },
+    {
+      "alpha": 0.05,
+      "rmse_ms": 92.32,
+      "mae_ms": 55.08,
+      "source_cells": [
+        "0.05",
+        "92.32",
+        "55.08"
+      ]
+    },
+    {
+      "alpha": 0.1,
+      "rmse_ms": 97.79,
+      "mae_ms": 57.95,
+      "source_cells": [
+        "0.10",
+        "97.79",
+        "57.95"
+      ]
+    },
+    {
+      "alpha": 0.3,
+      "rmse_ms": 107.1,
+      "mae_ms": 64.28,
+      "source_cells": [
+        "0.30",
+        "107.10",
+        "64.28"
+      ]
+    },
+    {
+      "alpha": 1.0,
+      "rmse_ms": 109.9,
+      "mae_ms": 67.16,
+      "source_cells": [
+        "1.00",
+        "109.90",
+        "67.16"
+      ]
+    }
+  ],
+  "plot": {
+    "x_scale": "log",
+    "x_ticks": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "y_limits_ms": [
+      50,
+      115
+    ],
+    "metrics": [
+      "RMSE",
+      "MAE"
+    ],
+    "one_axes": true,
+    "best_tested_alpha": 0.05,
+    "metric_lines_width_pt": 2,
+    "font": "DejaVu Sans",
+    "colors": [
+      "#557DA5",
+      "#D56838"
+    ],
+    "png_dpi": 300,
+    "figure_inches": [
+      6.6,
+      4.2
+    ],
+    "smooth_fit": false,
+    "error_bars": false
+  },
+  "external_tex": false,
+  "compiled": false,
+  "training_or_inference_run": false
+}
