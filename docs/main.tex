@@ -57,7 +57,7 @@
 % BEGIN U006
 
 \begin{abstract}
-Noise masks information about late reverberation decay, making blind reverberation time ($T_{60}$) estimation more difficult. This paper presents DACT-KAN (Denoising-Aided Conformer for T60 Estimation with a Fourier-KAN Head), a denoising-aided multi-task learning framework based on a shared time--frequency Conformer. Its $T_{60}$ regression and noise-free reverberant speech reconstruction branches receive the shared features in parallel and are jointly trained end to end. The regression branch aggregates time--frequency features through multi-statistic pooling and predicts $T_{60}$ using a two-layer Fourier-based Kolmogorov--Arnold network (Fourier-KAN). On four test sets covering simulated and measured room impulse responses and seen and unseen noise, the proposed model achieves lower root mean squared error (RMSE) and mean absolute error (MAE) than the three comparison methods. The corresponding averages across the four test sets are 92.32 ms and 55.08 ms, respectively. Ablation experiments show that, with the same multilayer perceptron (MLP) regression head, denoising-aided multi-task learning reduces the average RMSE by 10.8\% relative to single-task learning. In the multi-task setting, the Fourier-KAN regression head achieves a further 5.1\% reduction in average RMSE compared with an MLP regression head with a similar number of parameters and the same dropout rate.
+Noise masks information about late reverberation decay, making blind reverberation time ($T_{60}$) estimation more difficult. This paper presents DACT-KAN (Denoising-Aided Conformer for $T_{60}$ Estimation with a Fourier-KAN Head), a denoising-aided multi-task learning framework based on a shared time--frequency Conformer. Its $T_{60}$ regression and noise-free reverberant speech reconstruction branches receive the shared features in parallel and are jointly trained end to end. The regression branch aggregates time--frequency features through multi-statistic pooling and predicts $T_{60}$ using a two-layer Fourier-based Kolmogorov--Arnold network (Fourier-KAN). On four test sets covering simulated and measured room impulse responses and seen and unseen noise, the proposed model achieves lower root mean squared error (RMSE) and mean absolute error (MAE) than three external baselines. The corresponding averages across the four test sets are 92.32 ms and 55.08 ms, respectively. Ablation experiments show that, with the same multilayer perceptron (MLP) regression head, denoising-aided multi-task learning reduces the average RMSE by 10.8\% relative to single-task learning. In the multi-task setting, the Fourier-KAN regression head achieves a further 5.1\% reduction in average RMSE compared with an MLP regression head with a similar number of parameters and the same dropout rate.
 \end{abstract}
 
 % END U006
@@ -83,25 +83,31 @@ When a source emits sound in an enclosed space, the receiver captures both the d
 
 % BEGIN U011
 
-Blind $T_{60}$ estimation has been extensively studied over the past two decades. Traditional methods rely on statistical signal processing. Model-based estimators represent the late part of the room impulse response (RIR) as a damped Gaussian process \citep{polack1988these} and recover $T_{60}$ from the decay rate of its energy envelope. Feature-mapping estimators instead derive $T_{60}$ from handcrafted acoustic descriptors, such as the negative-side variance of decay rates, the pitch strength of harmonic components, or the spectral decay distribution \citep{ratnam2003blind,wen2008negativeside,eaton2013sdd,falk2010temporal,lollmann2010iwaenc}. The ACE Challenge systematically evaluated these methods \citep{eaton2016ace} and exposed two recurring difficulties: (i) most estimators exhibit a positive bias under additive noise because the noise-like reverberation tail is buried in the noise; and (ii) analytical decay models are particularly vulnerable under non-stationary or low signal-to-noise ratio (SNR) conditions. Even variants with improved noise robustness, such as the computationally less demanding spectral decay distribution estimator \citep{eaton2013sdd} or the subband decomposition estimator \citep{prego2015subband}, still require a reasonably accurate prior estimate of the noise level. Obtaining such an estimate is itself difficult when the noise is non-stationary. Thus, masking of the reverberation tail by additive noise is a central obstacle to blind $T_{60}$ estimation. Recovering the decay structure robustly under noisy conditions remains a recurring challenge in subsequent work.
+Traditional blind $T_{60}$ estimation mainly uses decay statistics and predefined acoustic cues in speech. Model-based methods make statistical assumptions about the late decay of the room impulse response (RIR). For example, they represent it as a damped Gaussian process and estimate reverberation time from the decay rate \citep{polack1988these,ratnam2003blind}. Feature-based methods instead map acoustic descriptors, such as distributions of signal decay rates and temporal dynamics, to room parameters \citep{wen2008negativeside,falk2010temporal}. Both types of methods exploit changes in speech caused by reverberation in different ways. In noisy recordings, however, the low-energy late reverberation tail is readily masked by noise, making the relevant cues more difficult to extract. Spectral decay distributions have been used to improve robustness to noise \citep{eaton2013sdd}. Systematic evaluations in the ACE Challenge also show that low signal-to-noise ratio (SNR) conditions remain an important challenge for blind reverberation time estimation \citep{eaton2016ace}.
 
 % END U011
 
 % BEGIN U012
 
-Deep learning subsequently emerged as a data-driven alternative. \citet{gamper2018cnn} used log-energy features from gammatone ERB subbands as input to a six-layer convolutional neural network (CNN) and evaluated its performance in blind reverberation time estimation on the ACE evaluation corpus. \citet{xiong2018ercnn} formulated joint estimation of $T_{60}$ and the early-to-late reverberation ratio as a classification problem using time--frequency features. \citet{deng2020crnn} introduced a convolutional recurrent network for online estimation from variable-length speech, and \citet{srivastava2021blindroom} extended this framework to multichannel inputs. \citet{goetz2023online} used three convolutional recurrent variants to estimate parameters under dynamic acoustic conditions. \citet{saini2023mobileaudiotransformer} demonstrated that a MobileViT-style transformer could run in real time on a smartphone. \citet{duangpummet2022stochastic} extended the scope from full-band $T_{60}$ estimation to the joint estimation of $T_{60}$, early decay time, clarity, and the speech transmission index. Despite their architectural differences, most of these models use the same regressor design: a time--frequency feature extraction network is followed by several fully connected layers that map the aggregated features to a scalar $T_{60}$. To improve robustness in noise, previous studies have combined denoising with $T_{60}$ estimation. \citet{zheng2022noiseaware} proposed a two-stage noise-aware framework. A speech and noise separation network is first pretrained and then jointly optimised with the $T_{60}$ estimation network in the second stage. The estimation network uses the original noisy magnitude spectrum together with the estimated magnitude spectra of speech and noise. \citet{zhang2024damtl} proposed DAMTL, a denoising-aided multi-task learning method for joint end-to-end learning of denoising reconstruction and $T_{60}$ regression. The method uses a shared feature extraction network containing complex-valued convolutions and complex-valued LSTMs.
+Data-driven methods incorporate feature extraction and the mapping from features to room parameters into a trainable network. This allows models to learn reverberation-related patterns from time--frequency representations of speech. Input representation is one focus of this research. Convolutional neural networks (CNNs) can extract features for reverberation time estimation from the log energies of gammatone equivalent rectangular bandwidth (ERB) subbands \citep{gamper2018cnn}. Phase and its variations have also been used to provide complementary information. These features have been compared in single-parameter and joint estimation of reverberation time and room volume \citep{ick2023phase}. Energy-based representations describe variations in signal strength across time and frequency, whereas phase features provide information absent from magnitude representations. These studies examine which information in the input representation helps describe room acoustical properties and provide alternative inputs for learning-based estimation.
 
 % END U012
 
 % BEGIN U013
 
-Previous studies indicate that denoising-aided learning can improve blind $T_{60}$ estimation in noise. However, the late reverberation tail has low energy and is readily masked by noise, making it difficult to extract information about reverberation decay. Feature learning therefore needs to preserve time--frequency information associated with reverberation decay while suppressing noise interference.
+The use of time--frequency representations also involves dependencies within the observed sequence. Convolutional recurrent neural networks (CRNNs) combine local feature extraction with temporal modelling for online estimation from variable-length speech and under dynamic acoustic conditions \citep{deng2020crnn,goetz2023online}. Variable-length inputs reflect differences in observation duration, whereas dynamic conditions involve changes in the acoustic environment during a recording. These two settings place different demands on the use of temporal information. Pure attention models use global dependency modelling to incorporate context across positions into blind room parameter estimation \citep{wang2024pureattention}. BERP combines attention and convolutions in a shared encoder for joint estimation of multiple types of room parameters \citep{wang2025berp}. In BERP, parameter-specific predictors each receive the shared features and use separate output mappings to predict the individual parameters.
 
 % END U013
 
+% BEGIN U199
+
+To address the interference of noise with reverberation cues, previous studies have also used denoising-related information or reconstruction supervision to aid parameter estimation. The noise-aware framework first estimates the magnitude spectra of noise-free reverberant speech and noise. These estimates, together with the original noisy magnitude spectrum, are then fed into the reverberation time estimation network. The component estimation network is pretrained before the two networks are jointly optimised \citep{zheng2022noiseaware}. This organisation allows the estimator to use both the original observation and information about the separated components. DAMTL jointly learns denoising reconstruction and $T_{60}$ regression in a shared feature extraction network. It uses complex-valued convolutions and complex-valued long short-term memory networks to process complex spectra, with denoising as an auxiliary task for parameter estimation \citep{zhang2024damtl}. In this framework, denoising reconstruction serves as an additional training objective that contributes to learning the shared features, from which the regression branch estimates reverberation time. The two studies emphasise the use of component information and shared reconstruction supervision, respectively. They illustrate different implementations of denoising-aided learning. Following this approach, we develop our network around shared time--frequency feature learning and the regression mapping from these features to a scalar $T_{60}$.
+
+% END U199
+
 % BEGIN U014
 
-To this end, we construct DACT-KAN, a multi-task framework with a shared time--frequency Conformer feature extraction network. Its denoising reconstruction branch and $T_{60}$ regression branch receive the shared features in parallel. The auxiliary denoising task targets noise-free reverberant speech and contributes to shared feature learning through reconstruction supervision at each time--frequency bin. The $T_{60}$ branch aggregates the shared features using multi-statistic pooling and employs a Fourier-KAN regression head to map the aggregated features nonlinearly to a scalar $T_{60}$.
+We construct DACT-KAN, a multi-task framework with a shared time--frequency Conformer feature extraction network. Its denoising reconstruction branch and $T_{60}$ regression branch receive the shared features in parallel. The auxiliary denoising task targets noise-free reverberant speech and contributes to shared feature learning through reconstruction supervision at each time--frequency bin. The $T_{60}$ branch aggregates the shared features using multi-statistic pooling and employs a Fourier-KAN regression head to map the aggregated features nonlinearly to a scalar $T_{60}$.
 
 % END U014
 
@@ -114,7 +120,7 @@ The main contributions of this paper are as follows.
 % BEGIN U016
 
 \begin{enumerate}
-\item We construct a denoising-aided blind $T_{60}$ estimation framework based on a shared time--frequency Conformer, with $T_{60}$ regression as the primary task and reconstruction of noise-free reverberant speech as the auxiliary task. End-to-end joint training optimises the shared feature extraction network using both tasks.
+\item We construct a denoising-aided blind $T_{60}$ estimation framework based on a shared time--frequency Conformer. The shared feature extraction network is optimised end to end through joint training for $T_{60}$ regression and reconstruction of noise-free reverberant speech.
 \item We construct a two-layer Fourier-KAN $T_{60}$ regression head that maps the shared features obtained through multi-statistic pooling to a scalar $T_{60}$. Experiments show that, in the multi-task setting examined, this head achieves lower estimation error than an MLP regression head with a similar number of parameters and the same dropout rate.
 \item We compare the proposed framework with a single-task baseline and methods including BERP, DAMTL, and noise-aware on four test sets covering simulated and measured RIRs and seen and unseen noise. We evaluate its estimation performance under different test conditions using results grouped by SNR and by $T_{60}$ interval, together with ablation experiments.
 \end{enumerate}
@@ -197,7 +203,7 @@ h(t) = b(t)\, e^{-\delta t},\qquad t\geq 0, \tag{2}\label{eq:polack}
 % BEGIN U029
 
 \begin{equation}
-\mathbb{E}\{|h(t)|^{2}\} = \sigma_b^{2}\,e^{-2\delta t}, \tag{3}\label{eq:energy_decay}
+\mathbb{E}\{|h(t)|^{2}\} = \sigma_b^{2}\,e^{-2\delta t}. \tag{3}\label{eq:energy_decay}
 \end{equation}
 
 % END U029
@@ -252,7 +258,7 @@ The denoising branch reconstructs the spectrum using magnitude masking and compl
 
 \begin{figure*}[pos=t]
   \centering
-  \includegraphics[width=\textwidth]{figs_chapter/proposed_multitask_framework_v7.png}
+  \includegraphics[width=\textwidth]{figs_chapter/proposed_multitask_framework_v8.png}
   \caption{Proposed multi-task framework. The noisy reverberant speech is first processed using the STFT and the shared feature extraction network. The resulting features are fed in parallel to the upper denoising branch and the lower $T_{60}$ regression branch.}
   \label{fig:framework}
 \end{figure*}
@@ -305,7 +311,7 @@ c=\sqrt{\frac{L}{\sum_{n=0}^{L-1}y^2[n]+\varepsilon}}, \tag{5}\label{eq:energy_n
 
 % BEGIN U046
 
-As shown in the upper part of Fig.~\ref{fig:encoder}, the encoder performs channel projection, dilated dense encoding and frequency downsampling \citep{cao2022cmgan}; the convolution settings are given in Table~\ref{tab:arch}. The input is first mapped to $C$ feature channels. Within the dense block shown in the lower part of Fig.~\ref{fig:encoder}, each layer concatenates the block input and all preceding layer outputs along the channel dimension and produces $C$-channel features. The block returns the output of its final layer. The frequency dilation rate is $1$, and zero-padding preserves the time--frequency dimensions within the block. Each convolution is followed by instance normalisation and a parametric ReLU (PReLU) activation. The final convolution downsamples only along the frequency axis, yielding the encoder output:
+As shown in the upper part of Fig.~\ref{fig:encoder}, the encoder performs channel projection, dilated dense encoding and frequency downsampling \citep{cao2022cmgan}. The input is first mapped to $C$ feature channels. Within the dense block shown in the lower part of Fig.~\ref{fig:encoder}, each layer concatenates the block input and all preceding layer outputs along the channel dimension and produces $C$-channel features. The block returns the output of its final layer. The frequency dilation rate is $1$, and zero-padding preserves the time--frequency dimensions within the block. Each convolution is followed by instance normalisation and a parametric ReLU (PReLU) activation. The final convolution downsamples only along the frequency axis, yielding the encoder output:
 
 % END U046
 
@@ -360,6 +366,7 @@ Figure~\ref{fig:tscb}(b) shows the internal structure of a single Conformer \cit
 
 % BEGIN U056
 
+\begin{ceqn}
 \begin{equation}
 \begin{aligned}
 \mathbf Z_1
@@ -371,15 +378,16 @@ Figure~\ref{fig:tscb}(b) shows the internal structure of a single Conformer \cit
 \mathbf Z_4
 &=\mathbf Z_3+\tfrac12\operatorname{FFN}_2(\mathbf Z_3),\\
 \mathcal C(\mathbf Z)
-&=\operatorname{LN}_{\mathrm{out}}(\mathbf Z_4).
+&=\operatorname{LN}_{\mathrm{out}}(\mathbf Z_4),
 \end{aligned} \tag{8}\label{eq:conformer}
 \end{equation}
+\end{ceqn}
 
 % END U056
 
 % BEGIN U057
 
-\noindent Here, $\mathrm{FFN}_1$ and $\mathrm{FFN}_2$ are pre-normalised position-wise feed-forward modules with Swish activations. Both feed-forward residual branches are scaled by $1/2$, forming a Macaron-style structure. $\mathrm{MHSA}$ is a multi-head self-attention module with Shaw-style relative positional encoding \citep{shaw2018relativepos}, and $\mathrm{Conv}$ is a depthwise separable one-dimensional convolution module with a gated linear unit and batch normalisation. Both $\mathrm{MHSA}$ and $\mathrm{Conv}$ have layer normalisation at their inputs, and $\mathrm{LN}_{\mathrm{out}}$ denotes the final layer normalisation.
+\noindent where $\mathrm{FFN}_1$ and $\mathrm{FFN}_2$ are pre-normalised position-wise feed-forward modules with Swish activations. Both feed-forward residual branches are scaled by $1/2$, forming a Macaron-style structure. $\mathrm{MHSA}$ is a multi-head self-attention module with Shaw-style relative positional encoding \citep{shaw2018relativepos}, and $\mathrm{Conv}$ is a depthwise separable one-dimensional convolution module with a gated linear unit and batch normalisation. Both $\mathrm{MHSA}$ and $\mathrm{Conv}$ have layer normalisation at their inputs, and $\mathrm{LN}_{\mathrm{out}}$ denotes the final layer normalisation.
 
 % END U057
 
@@ -424,7 +432,7 @@ As shown in Fig.~\ref{fig:t60_head}(a), the $T_{60}$ regression branch maps the 
 \begin{equation}
 \overline F_{c,f}
 =
-\frac{1}{T}\sum_{t=1}^{T}F^{(N)}_{c,t,f}, \tag{9}\label{eq:time_pool}
+\frac{1}{T}\sum_{t=1}^{T}F^{(N)}_{c,t,f}. \tag{9}\label{eq:time_pool}
 \end{equation}
 
 % END U064
@@ -525,7 +533,7 @@ c_{jik}^{(\ell)}\sin(kx)
 
 % BEGIN U075
 
-\noindent Here, $x$ is the scalar input to the edge function, and $K_\ell$ is the Fourier expansion order of layer $\ell$. The index $k$ takes the fixed integer values $1,\ldots,K_\ell$. The learnable coefficients $a_{jik}^{(\ell)}$ and $c_{jik}^{(\ell)}$ weight the cosine and sine terms, respectively.
+\noindent where $x$ is the scalar input to the edge function, and $K_\ell$ is the Fourier expansion order of layer $\ell$. The index $k$ takes the fixed integer values $1,\ldots,K_\ell$. The learnable coefficients $a_{jik}^{(\ell)}$ and $c_{jik}^{(\ell)}$ weight the cosine and sine terms, respectively.
 
 % END U075
 
@@ -581,7 +589,7 @@ b_{\mathrm o}
 
 \begin{figure}[pos=htbp]
   \centering
-  \includegraphics[width=\columnwidth]{figs_chapter/t60_branch_v9.png}
+  \includegraphics[width=\columnwidth]{figs_chapter/t60_branch_v10.png}
   \caption{$T_{60}$ regression branch and Fourier-KAN edge functions. (a) Overall workflow of the regression branch. (b) Schematic of the Fourier-KAN mapping. (c) Schematic of the Fourier expansion of a single edge function.}
   \label{fig:t60_head}
 \end{figure}
@@ -597,7 +605,7 @@ b_{\mathrm o}
 
 % BEGIN U084
 
-The denoising decoder branch receives the shared time--frequency features $\mathbf F^{(N)}$ and uses noise-free reverberant speech $\tilde s(t)=s(t)\ast h(t)$ as the reconstruction target, providing auxiliary supervision for the shared feature extraction network. The target waveform and noisy input share the energy normalisation coefficient computed from the input (Eq.~\eqref{eq:energy_norm}) and undergo the same STFT and power-law compression described in Section~\ref{sec:encoder}. Below, $\mathbf Y$ denotes the compressed complex input spectrum, and $\tilde S$ denotes the compressed complex target spectrum.
+The denoising decoder branch receives the shared time--frequency features $\mathbf F^{(N)}$ and uses $r[n]$, the discrete-time form of the noise-free reverberant speech defined in Section~\ref{sec:acoustic_model}, as its reconstruction target, providing auxiliary supervision for the shared feature extraction network. The target waveform is normalised as $\tilde r[n]=c\,r[n]$, using the coefficient $c$ computed from the noisy input in Eq.~\eqref{eq:energy_norm}. Applying the same STFT and power-law compression described in Section~\ref{sec:encoder} yields the compressed complex target spectrum $\mathbf R$; the compressed complex input spectrum remains denoted by $\mathbf Y$.
 
 % END U084
 
@@ -653,13 +661,13 @@ As shown on the right of Fig.~\ref{fig:denoise}, the mask is multiplied element-
 
 % BEGIN U090
 
-\noindent Here, $\odot$ denotes element-wise multiplication, $\angle\mathbf Y$ is the input phase, and the predicted compressed complex spectrum is $\hat{\mathbf Y}=\hat Y_{\mathrm{re}}+j\hat Y_{\mathrm{im}}$.
+\noindent where $\odot$ denotes element-wise multiplication, $\angle\mathbf Y$ is the input phase, and the predicted compressed complex spectrum is $\hat{\mathbf Y}=\hat Y_{\mathrm{re}}+j\hat Y_{\mathrm{im}}$.
 
 % END U090
 
 % BEGIN U091
 
-Both the multiplication and residual addition are performed in the power-compressed complex spectral domain. The power-law compression of the magnitude of $\hat{\mathbf Y}$ is first inverted. The iSTFT is then applied to obtain the denoised waveform $\hat s(t)$. Reconstruction errors for the predicted spectrum and waveform, each relative to its corresponding target, contribute to network optimisation through the joint loss defined in Section~\ref{sec:loss}.
+Both the multiplication and residual addition are performed in the power-compressed complex spectral domain. The power-law compression of the magnitude of $\hat{\mathbf Y}$ is first inverted. The iSTFT is then applied to obtain the denoised reverberant waveform $\hat r[n]$ on the normalised amplitude scale. Reconstruction errors for the predicted spectrum and waveform, each relative to its corresponding target, contribute to network optimisation through the joint loss defined in Section~\ref{sec:loss}.
 
 % END U091
 
@@ -718,14 +726,14 @@ The denoising loss combines real/imaginary-part and magnitude losses in the comp
 % BEGIN U100
 
 \begin{equation}
-\mathcal{L}_{\text{den}} = w_{ri}\,\mathcal{L}_{ri} + w_{mag}\,\mathcal{L}_{mag} + w_{time}\,\mathcal{L}_{time}, \tag{20}\label{eq:denoise_loss}
+\mathcal{L}_{\text{den}} = w_{\mathrm{ri}}\,\mathcal{L}_{\mathrm{ri}} + w_{\mathrm{mag}}\,\mathcal{L}_{\mathrm{mag}} + w_{\mathrm{time}}\,\mathcal{L}_{\mathrm{time}}, \tag{20}\label{eq:denoise_loss}
 \end{equation}
 
 % END U100
 
 % BEGIN U101
 
-\noindent Here, $\mathcal{L}_{ri}$ is the sum of the real-part and imaginary-part mean square errors between the predicted compressed complex spectrum and the target $\tilde{S}$, and $\mathcal{L}_{mag}$ is the mean square error between their magnitudes. The time-domain loss $\mathcal{L}_{time}$ is the mean absolute error between the denoised waveform $\hat s$ and the normalised target $c\,\tilde s$, with $\hat s$ obtained after inverse compression and the iSTFT.
+\noindent where $\mathcal{L}_{\mathrm{ri}}$ is the sum of the real-part and imaginary-part mean squared errors between the predicted compressed complex spectrum $\hat{\mathbf Y}$ and the target $\mathbf R$, and $\mathcal{L}_{\mathrm{mag}}$ is the mean squared error between their magnitudes. The time-domain loss $\mathcal{L}_{\mathrm{time}}$ is the mean absolute error between the denoised waveform $\hat r[n]$, obtained after inverse compression and the iSTFT, and the normalised target $\tilde r[n]$.
 
 % END U101
 
@@ -737,13 +745,15 @@ To reduce the difference in numerical scale between the denoising and $T_{60}$ l
 
 % BEGIN U103
 
-\begin{equation*}
+\begin{ceqn}
+\begin{equation}
 \begin{aligned}
 m_{q,1}&=\operatorname{stopgrad}(\mathcal{L}_{q,1}),\\
-m_{q,u}&=\rho\,m_{q,u-1}+(1-\rho)\operatorname{stopgrad}(\mathcal{L}_{q,u}),\qquad u>1,\\
-\mathcal{L}_{q,u}^{*}&=\frac{\mathcal{L}_{q,u}}{m_{q,u}+\varepsilon_{\mathrm{EMA}}}.
-\end{aligned}
-\end{equation*}
+m_{q,u}&=\rho\,m_{q,u-1}+(1-\rho)\operatorname{stopgrad}(\mathcal{L}_{q,u}),\; u>1,\\
+\mathcal{L}_{q,u}^{*}&=\frac{\mathcal{L}_{q,u}}{m_{q,u}+\varepsilon_{\mathrm{EMA}}},
+\end{aligned} \tag{21}\label{eq:ema_norm}
+\end{equation}
+\end{ceqn}
 
 % END U103
 
@@ -762,7 +772,7 @@ The total loss is
 % BEGIN U106
 
 \begin{equation}
-\mathcal{L}(\boldsymbol{\theta}) = \mathcal{L}_{\text{den}}^{*}(\boldsymbol{\theta}) + \alpha\,\mathcal{L}_{T_{60}}^{*}(\boldsymbol{\theta}), \tag{21}\label{eq:joint_loss}
+\mathcal{L}(\boldsymbol{\theta}) = \mathcal{L}_{\text{den}}^{*}(\boldsymbol{\theta}) + \alpha\,\mathcal{L}_{T_{60}}^{*}(\boldsymbol{\theta}), \tag{22}\label{eq:joint_loss}
 \end{equation}
 
 % END U106
@@ -795,7 +805,9 @@ At inference, the sigmoid output is denormalised using the inverse of Eq.~\eqref
 
 % BEGIN U112
 
-Clean speech for training and validation is drawn from WSJ0-SI84 \citep{paul1992wsj}, and test speech is drawn from TIMIT \citep{garofolo1993timit}. Environmental noise from DNS-Challenge 2020 \citep{reddy2020dns} is used for training and seen-noise conditions, while unseen noise is drawn from NOISEX-92 \citep{varga1993noisex92}. Simulated RIRs are generated using the image-source method. Measured RIRs for training and validation are from OpenAIR, REVERB Challenge, and RWCP, provided through OpenSLR28; measured test RIRs are from the ACE Challenge.
+Clean speech for training and validation is drawn from WSJ0-SI84 \citep{paul1992wsj}, and test speech is drawn from TIMIT \citep{garofolo1993timit}. Environmental noise from DNS-Challenge 2020 \citep{reddy2020dns} is used for training and seen-noise conditions, while unseen noise is drawn from NOISEX-92 \citep{varga1993noisex92}.
+
+Simulated RIRs are generated using the image-source method. Measured RIRs are drawn from OpenAIR, the ACE Challenge, and OpenSLR28—which aggregates real RIRs from the RWCP sound scene database, the 2014 REVERB Challenge database, and the Aachen Impulse Response (AIR) database. All RIRs are pooled across sources and partitioned by room into the training, validation, and test sets, ensuring that no room is shared across splits and preventing room-level RIR leakage.
 
 % END U112
 
@@ -880,7 +892,7 @@ Figure~\ref{fig:dataset}(a) shows the $T_{60}$ distribution of the combined trai
 
 % BEGIN U123
 
-We compare the $T_{60}$ estimation performance of the proposed model with that of BERP, DAMTL, and noise-aware on the four test sets described in Section~\ref{sec:datasets}. The saved test results of all methods correspond to the same sample identifiers, ground-truth $T_{60}$ values, and SNR conditions.
+We compare the $T_{60}$ estimation performance of the proposed model with that of BERP, DAMTL, and the noise-aware method on the four test sets described in Section~\ref{sec:datasets}. Test predictions are paired by sample identifier, ground-truth $T_{60}$, and nominal SNR label.
 
 % END U123
 
@@ -892,7 +904,7 @@ BERP \citep{wang2025berp} is a general framework for blind room parameter estima
 
 % BEGIN U125
 
-DAMTL \citep{zhang2024damtl} uses denoising as an auxiliary task and jointly learns denoising reconstruction and $T_{60}$ estimation to improve estimation accuracy in noise. It is a direct baseline for comparison with the proposed denoising-aided multi-task framework. The archived training records for this baseline document a batch size of 16, an initial learning rate of $5\times10^{-4}$, a maximum of 100 epochs, and checkpoint selection based on the validation $T_{60}$ loss.
+DAMTL \citep{zhang2024damtl} uses denoising as an auxiliary task and jointly learns denoising reconstruction and $T_{60}$ estimation to improve estimation accuracy in noise. It is a direct baseline for comparison with the proposed denoising-aided multi-task framework.
 
 % END U125
 
@@ -924,7 +936,7 @@ The single-task Fourier-KAN baseline retains the same feature extraction network
 % BEGIN U130
 
 \begin{equation}
-\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{T}_{60,i}-T_{60,i})^{2}}, \tag{22}\label{eq:rmse}
+\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{T}_{60,i}-T_{60,i})^{2}}, \tag{23}\label{eq:rmse}
 \end{equation}
 
 % END U130
@@ -944,7 +956,7 @@ The single-task Fourier-KAN baseline retains the same feature extraction network
 % BEGIN U133
 
 \begin{equation}
-\mathrm{MAE}=\frac{1}{N}\sum_{i=1}^{N}|\hat{T}_{60,i}-T_{60,i}|, \tag{23}\label{eq:mae}
+\mathrm{MAE}=\frac{1}{N}\sum_{i=1}^{N}|\hat{T}_{60,i}-T_{60,i}|. \tag{24}\label{eq:mae}
 \end{equation}
 
 % END U133
@@ -964,7 +976,7 @@ Both RMSE and MAE are reported in milliseconds; lower values indicate smaller es
 % BEGIN U136
 
 \begin{equation}
-r=\frac{\sum_{i=1}^{N}(\hat{T}_{60,i}-\bar{\hat{T}}_{60})(T_{60,i}-\bar{T}_{60})}{\sqrt{\sum_{i=1}^{N}(\hat{T}_{60,i}-\bar{\hat{T}}_{60})^{2}}\sqrt{\sum_{i=1}^{N}(T_{60,i}-\bar{T}_{60})^{2}}}, \tag{24}\label{eq:pcc}
+r=\frac{\sum_{i=1}^{N}(\hat{T}_{60,i}-\bar{\hat{T}}_{60})(T_{60,i}-\bar{T}_{60})}{\sqrt{\sum_{i=1}^{N}(\hat{T}_{60,i}-\bar{\hat{T}}_{60})^{2}}\sqrt{\sum_{i=1}^{N}(T_{60,i}-\bar{T}_{60})^{2}}}, \tag{25}\label{eq:pcc}
 \end{equation}
 
 % END U136
@@ -984,7 +996,7 @@ r=\frac{\sum_{i=1}^{N}(\hat{T}_{60,i}-\bar{\hat{T}}_{60})(T_{60,i}-\bar{T}_{60})
 % BEGIN U139
 
 \begin{equation}
-R^{2}=1-\frac{\sum_{i=1}^{N}(\hat{T}_{60,i}-T_{60,i})^{2}}{\sum_{i=1}^{N}(T_{60,i}-\bar{T}_{60})^{2}}. \tag{25}\label{eq:r2}
+R^{2}=1-\frac{\sum_{i=1}^{N}(\hat{T}_{60,i}-T_{60,i})^{2}}{\sum_{i=1}^{N}(T_{60,i}-\bar{T}_{60})^{2}}. \tag{26}\label{eq:r2}
 \end{equation}
 
 % END U139
@@ -1093,7 +1105,7 @@ Convolution entries list kernel size, stride and output channels, with time prec
 
 Both the temporal and frequency Conformers use a feature dimension of 64, four attention heads, a feed-forward expansion factor of 4, and a depthwise one-dimensional convolution kernel size of 31. The dropout rate is 0.2 in the Conformer attention and feed-forward modules and 0.1 after each Fourier-KAN layer.
 
-The sine and cosine coefficients in each Fourier-KAN layer are initialised from a zero-mean Gaussian distribution with standard deviation $1/\sqrt{d_{\ell-1}K_\ell}$, and the output biases are initialised to zero. The denoising loss component weights are $(w_{ri},w_{mag},w_{time})=(0.1,0.9,0.2)$, and the $T_{60}$ loss weight is set to $\alpha=0.05$ for the main model.
+The sine and cosine coefficients in each Fourier-KAN layer are initialised from a zero-mean Gaussian distribution with standard deviation $1/\sqrt{d_{\ell-1}K_\ell}$, and the output biases are initialised to zero. The denoising loss component weights are $(w_{\mathrm{ri}},w_{\mathrm{mag}},w_{\mathrm{time}})=(0.1,0.9,0.2)$, and the $T_{60}$ loss weight is set to $\alpha=0.05$ for the main model.
 
 % END U149
 
@@ -1265,9 +1277,9 @@ To examine estimation error distributions for individual RIRs, we select three s
     \toprule
     Room & RIR type & Source and scene & Reference $T_{60}$ (s) & Samples \\
     \midrule
-    Room 1 & Simulated & ACE\_sim & 0.207 & 15 \\
-    Room 2 & Simulated & ACE\_sim & 0.673 & 11 \\
-    Room 3 & Simulated & ACE\_sim & 1.372 & 16 \\
+    Room 1 & Simulated & simulated RIR & 0.207 & 15 \\
+    Room 2 & Simulated & simulated RIR & 0.673 & 11 \\
+    Room 3 & Simulated & simulated RIR & 1.372 & 16 \\
     Room 4 & Measured & AIR, meeting room & 0.303 & 13 \\
     Room 5 & Measured & RWCP, meeting-room measurement group & 0.638 & 18 \\
     Room 6 & Measured & AIR, stairway & 1.133 & 11 \\
@@ -1275,7 +1287,7 @@ To examine estimation error distributions for individual RIRs, we select three s
   \end{tabular}
   \par\smallskip
   \begin{minipage}{\linewidth}
-    \footnotesize Note: Room 1--6 are case identifiers used in this study. Each case uses one fixed RIR. Counts refer to the corresponding noisy reverberant test samples; all methods use the same samples within each case.
+    \footnotesize Note: Room 1--6 are case identifiers used in this study. Each case uses one fixed RIR. AIR and RWCP identify the original databases for the corresponding measured RIRs in OpenSLR28. Counts refer to the corresponding noisy reverberant test samples; all methods use the same samples within each case.
   \end{minipage}
 \end{table}
 
@@ -1345,14 +1357,14 @@ For the two long-reverberation cases, Rooms 3 and 6, all four methods have negat
     \toprule
     Configuration & Head parameters (K) & RMSE $\downarrow$ & MAE $\downarrow$ & PCC $\uparrow$ & $R^{2}$ $\uparrow$ \\
     \midrule
-    T60-only (MLP) & 86.529 & 108.99 & 66.29 & 0.9474 & 0.8972 \\
+    Single-task (MLP) & 86.529 & 108.99 & 66.29 & 0.9474 & 0.8972 \\
     Denoising-aided (MLP) & 86.529 & 97.24 & 59.54 & 0.9590 & 0.9179 \\
     Denoising-aided (Fourier-KAN) & 86.369 & \textbf{92.32} & \textbf{55.08} & \textbf{0.9630} & \textbf{0.9262} \\
     \bottomrule
   \end{tabular}
   \par\smallskip
   \begin{minipage}{\linewidth}
-    \footnotesize Note: Parentheses indicate the regression head type. T60-only denotes training solely for $T_{60}$ estimation, and Denoising-aided denotes the inclusion of the denoising auxiliary task.
+    \footnotesize Note: Parentheses indicate the regression head type. Single-task denotes training solely for $T_{60}$ estimation, and Denoising-aided denotes the inclusion of the denoising auxiliary task.
   \end{minipage}
 \end{table}
 

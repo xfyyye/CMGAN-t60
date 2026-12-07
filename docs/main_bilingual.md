@@ -1,4 +1,4 @@
-<!-- Generated from frozen main_zh.md; source sha256: 59d5be3a472a4c3a5a127c64c0d9379f6eac86c249ac4de3104666ff1dfb6ddf -->
+<!-- Generated from frozen main_zh.md; source sha256: f9d1fbd3b1adbdeeaeaff98a3ff55f92171814f8e2346cd6fec016dc78cdce58 -->
 
 > 对照说明：中文保留主稿原文；每个单元附对应英文。公式与图件共享。以下编辑状态备注属于工作说明，不进入投稿正文。
 
@@ -57,11 +57,11 @@
 
 **中文原文**
 
-噪声对晚期混响衰减信息的掩蔽增加了盲混响时间（$T_{60}$）估计的难度。本文提出一种基于共享时频 Conformer 的去噪辅助多任务学习框架 DACT-KAN（Denoising-Aided Conformer for T60 Estimation with a Fourier-KAN Head），其 $T_{60}$ 回归分支与无噪混响语音重建分支并行读取共享特征，并进行端到端联合训练。回归分支通过多统计量池化聚合时频特征，并采用两层傅里叶基 Kolmogorov–Arnold 网络（Fourier-KAN）预测 $T_{60}$。在涵盖仿真与实测房间脉冲响应、已见与未见噪声的四个测试集上，所提模型的均方根误差（RMSE）和平均绝对误差（MAE）均低于三种对比方法，四集平均值分别为 92.32 ms 和 55.08 ms。消融实验表明，在采用相同多层感知机（MLP）回归头的条件下，去噪辅助多任务模型相比单任务模型的平均 RMSE 降低 10.8%；在多任务设置下，Fourier-KAN 回归头相比参数量接近、dropout 概率相同的 MLP 回归头进一步降低平均 RMSE 5.1%。
+噪声对晚期混响衰减信息的掩蔽增加了盲混响时间（$T_{60}$）估计的难度。本文提出一种基于共享时频 Conformer 的去噪辅助多任务学习框架 DACT-KAN（Denoising-Aided Conformer for $T_{60}$ Estimation with a Fourier-KAN Head），其 $T_{60}$ 回归分支与无噪混响语音重建分支并行读取共享特征，并进行端到端联合训练。回归分支通过多统计量池化聚合时频特征，并采用两层傅里叶基 Kolmogorov–Arnold 网络（Fourier-KAN）预测 $T_{60}$。在涵盖仿真与实测房间脉冲响应、已见与未见噪声的四个测试集上，所提模型的均方根误差（RMSE）和平均绝对误差（MAE）均低于三种对比方法，四集平均值分别为 92.32 ms 和 55.08 ms。消融实验表明，在采用相同多层感知机（MLP）回归头的条件下，去噪辅助多任务模型相比单任务模型的平均 RMSE 降低 10.8%；在多任务设置下，Fourier-KAN 回归头相比参数量接近、dropout 概率相同的 MLP 回归头进一步降低平均 RMSE 5.1%。
 
 **English**
 
-Noise masks information about late reverberation decay, making blind reverberation time ($T_{60}$) estimation more difficult. This paper presents DACT-KAN (Denoising-Aided Conformer for T60 Estimation with a Fourier-KAN Head), a denoising-aided multi-task learning framework based on a shared time–frequency Conformer. Its $T_{60}$ regression and noise-free reverberant speech reconstruction branches receive the shared features in parallel and are jointly trained end to end. The regression branch aggregates time–frequency features through multi-statistic pooling and predicts $T_{60}$ using a two-layer Fourier-based Kolmogorov–Arnold network (Fourier-KAN). On four test sets covering simulated and measured room impulse responses and seen and unseen noise, the proposed model achieves lower root mean squared error (RMSE) and mean absolute error (MAE) than the three comparison methods. The corresponding averages across the four test sets are 92.32 ms and 55.08 ms, respectively. Ablation experiments show that, with the same multilayer perceptron (MLP) regression head, denoising-aided multi-task learning reduces the average RMSE by 10.8% relative to single-task learning. In the multi-task setting, the Fourier-KAN regression head achieves a further 5.1% reduction in average RMSE compared with an MLP regression head with a similar number of parameters and the same dropout rate.
+Noise masks information about late reverberation decay, making blind reverberation time ($T_{60}$) estimation more difficult. This paper presents DACT-KAN (Denoising-Aided Conformer for $T_{60}$ Estimation with a Fourier-KAN Head), a denoising-aided multi-task learning framework based on a shared time–frequency Conformer. Its $T_{60}$ regression and noise-free reverberant speech reconstruction branches receive the shared features in parallel and are jointly trained end to end. The regression branch aggregates time–frequency features through multi-statistic pooling and predicts $T_{60}$ using a two-layer Fourier-based Kolmogorov–Arnold network (Fourier-KAN). On four test sets covering simulated and measured room impulse responses and seen and unseen noise, the proposed model achieves lower root mean squared error (RMSE) and mean absolute error (MAE) than three external baselines. The corresponding averages across the four test sets are 92.32 ms and 55.08 ms, respectively. Ablation experiments show that, with the same multilayer perceptron (MLP) regression head, denoising-aided multi-task learning reduces the average RMSE by 10.8% relative to single-task learning. In the multi-task setting, the Fourier-KAN regression head achieves a further 5.1% reduction in average RMSE compared with an MLP regression head with a similar number of parameters and the same dropout rate.
 
 <!-- END U006 -->
 
@@ -111,11 +111,11 @@ When a source emits sound in an enclosed space, the receiver captures both the d
 
 **中文原文**
 
-过去二十年间，盲 $T_{60}$ 估计积累了大量工作。传统方法依赖统计信号处理：基于模型的估计器将房间脉冲响应（RIR）的晚期部分建模为阻尼高斯过程（Polack，1988），从能量包络的衰减速率恢复 $T_{60}$；基于特征映射的估计器则从手工设计的声学描述子（如衰减速率的负侧方差、谐波分量的音高强度或谱衰减分布）中推导 $T_{60}$（Ratnam 等，2003；Wen 等，2008；Eaton 等，2013；Falk 等，2010；Löllmann 等，2010）。ACE 挑战赛对这些方法作了系统评测（Eaton 等，2016），同时也暴露出两个反复出现的困难：（i）多数估计器受加性噪声正偏置影响，因为类噪声的混响尾被埋没在噪声之中；（ii）解析衰减模型在非平稳或低信噪比（SNR）场景下十分脆弱。即便是带噪声鲁棒性改进的版本，如谱衰减分布估计器（噪声鲁棒且计算量更低，Eaton 等，2013）或子带分解估计器（Prego 等，2015），仍需要一个相对准确的噪声水平先验估计，而噪声非平稳时这本身就是一个难题。可见，加性噪声对混响尾的掩蔽是盲 $T_{60}$ 估计的核心障碍，如何在含噪条件下稳健地恢复衰减结构，成为后续方法反复面对的问题。
+传统盲 $T_{60}$ 估计主要利用语音中的衰减统计与预先设计的声学线索。基于模型的方法对房间脉冲响应（RIR）的晚期衰减作统计假设，例如将其表示为阻尼高斯过程，再由衰减速率估计混响时间（Polack，1988；Ratnam 等，2003）。基于特征的方法则建立信号衰减率分布、时间动态等声学描述子与房间参数之间的映射（Wen 等，2008；Falk 等，2010）。这两类方法从不同角度利用混响对语音造成的变化，但在含噪录音中，能量较弱的晚期衰减容易被噪声掩蔽，使相关线索的提取更加困难。已有研究通过谱衰减分布等设计提高噪声鲁棒性（Eaton 等，2013）；ACE 挑战赛的系统比较也表明，低信噪比（SNR）条件仍是盲混响时间估计的重要挑战（Eaton 等，2016）。
 
 **English**
 
-Blind $T_{60}$ estimation has been extensively studied over the past two decades. Traditional methods rely on statistical signal processing. Model-based estimators represent the late part of the room impulse response (RIR) as a damped Gaussian process (Polack, 1988) and recover $T_{60}$ from the decay rate of its energy envelope. Feature-mapping estimators instead derive $T_{60}$ from handcrafted acoustic descriptors, such as the negative-side variance of decay rates, the pitch strength of harmonic components, or the spectral decay distribution (Ratnam et al., 2003; Wen et al., 2008; Eaton et al., 2013; Falk and Chan, 2010; Löllmann et al., 2010). The ACE Challenge systematically evaluated these methods (Eaton et al., 2016) and exposed two recurring difficulties: (i) most estimators exhibit a positive bias under additive noise because the noise-like reverberation tail is buried in the noise; and (ii) analytical decay models are particularly vulnerable under non-stationary or low signal-to-noise ratio (SNR) conditions. Even variants with improved noise robustness, such as the computationally less demanding spectral decay distribution estimator (Eaton et al., 2013) or the subband decomposition estimator (Prego et al., 2015), still require a reasonably accurate prior estimate of the noise level. Obtaining such an estimate is itself difficult when the noise is non-stationary. Thus, masking of the reverberation tail by additive noise is a central obstacle to blind $T_{60}$ estimation. Recovering the decay structure robustly under noisy conditions remains a recurring challenge in subsequent work.
+Traditional blind $T_{60}$ estimation mainly uses decay statistics and predefined acoustic cues in speech. Model-based methods make statistical assumptions about the late decay of the room impulse response (RIR). For example, they represent it as a damped Gaussian process and estimate reverberation time from the decay rate (Polack, 1988; Ratnam et al., 2003). Feature-based methods instead map acoustic descriptors, such as distributions of signal decay rates and temporal dynamics, to room parameters (Wen et al., 2008; Falk and Chan, 2010). Both types of methods exploit changes in speech caused by reverberation in different ways. In noisy recordings, however, the low-energy late reverberation tail is readily masked by noise, making the relevant cues more difficult to extract. Spectral decay distributions have been used to improve robustness to noise (Eaton et al., 2013). Systematic evaluations in the ACE Challenge also show that low signal-to-noise ratio (SNR) conditions remain an important challenge for blind reverberation time estimation (Eaton et al., 2016).
 
 <!-- END U011 -->
 
@@ -123,11 +123,11 @@ Blind $T_{60}$ estimation has been extensively studied over the past two decades
 
 **中文原文**
 
-深度学习随后成为一种数据驱动的替代方案。Gamper 等（2018）将 gammatone ERB 子带对数能量特征输入六层卷积神经网络（CNN），并在 ACE 评测语料上评估其盲混响时间估计性能；Xiong 等（2019）将 $T_{60}$ 与早晚期混响比的联合估计建模为时频特征上的分类问题；Deng 等（2020）引入卷积循环网络以在变长语音上在线估计；Srivastava 等（2021）将该框架推广到多通道输入；Götz 等（2023）用三种卷积循环变体处理动态声学条件下的参数估计；Saini 等（2023）证明 MobileViT 风格的 transformer 可在智能手机上实时运行，而 Duangpummet 等（2022）则从全频带 $T_{60}$ 走向 $T_{60}$、早期衰减时间、清晰度与语音传输指数的联合估计。这些模型虽在网络结构上各异，却大多沿用同一种回归器设计，即在时频特征提取网络之上堆叠若干全连接层，将聚合后的特征映射为标量 $T_{60}$。为提升含噪条件下的鲁棒性，已有工作将去噪与 $T_{60}$ 估计相结合。Zheng 等（2022）提出两阶段 noise-aware 框架，先预训练语音与噪声分离网络，再在第二阶段联合优化分离网络与 $T_{60}$ 估计网络。该估计网络同时利用原始含噪幅度谱及估计的语音、噪声幅度谱。Zhang 等（2024）提出去噪辅助多任务学习方法 DAMTL，通过包含复数卷积与复数 LSTM 的共享特征提取网络，端到端联合学习去噪重建与 $T_{60}$ 回归。
+数据驱动方法将特征提取及其到房间参数的映射纳入可学习的网络，使模型能够从语音的时频表征中学习与混响相关的模式。输入表征是其中一个研究重点。卷积神经网络（CNN）可从 gammatone 等效矩形带宽（equivalent rectangular bandwidth，ERB）子带的对数能量中提取估计混响时间所需的特征（Gamper 等，2018）。除能量类特征外，相位及其变化也被用于提供补充信息，并在混响时间和房间体积的单参数与联合估计中进行比较（Ick 等，2023）。能量类表征描述信号在时频平面上的强弱变化，相位特征则补充幅度表征中未包含的信息。这些研究从输入表征层面考察有助于描述房间声学属性的观测信息，为学习式估计提供了不同的输入选择。
 
 **English**
 
-Deep learning subsequently emerged as a data-driven alternative. Gamper and Tashev (2018) used log-energy features from gammatone ERB subbands as input to a six-layer convolutional neural network (CNN) and evaluated its performance in blind reverberation time estimation on the ACE evaluation corpus. Xiong et al. (2019) formulated joint estimation of $T_{60}$ and the early-to-late reverberation ratio as a classification problem using time–frequency features. Deng et al. (2020) introduced a convolutional recurrent network for online estimation from variable-length speech, and Srivastava et al. (2021) extended this framework to multichannel inputs. Götz et al. (2023) used three convolutional recurrent variants to estimate parameters under dynamic acoustic conditions. Saini and Peissig (2023) demonstrated that a MobileViT-style transformer could run in real time on a smartphone. Duangpummet et al. (2022) extended the scope from full-band $T_{60}$ estimation to the joint estimation of $T_{60}$, early decay time, clarity, and the speech transmission index. Despite their architectural differences, most of these models use the same regressor design: a time–frequency feature extraction network is followed by several fully connected layers that map the aggregated features to a scalar $T_{60}$. To improve robustness in noise, previous studies have combined denoising with $T_{60}$ estimation. Zheng et al. (2022) proposed a two-stage noise-aware framework. A speech and noise separation network is first pretrained and then jointly optimised with the $T_{60}$ estimation network in the second stage. The estimation network uses the original noisy magnitude spectrum together with the estimated magnitude spectra of speech and noise. Zhang et al. (2024) proposed DAMTL, a denoising-aided multi-task learning method for joint end-to-end learning of denoising reconstruction and $T_{60}$ regression. The method uses a shared feature extraction network containing complex-valued convolutions and complex-valued LSTMs.
+Data-driven methods incorporate feature extraction and the mapping from features to room parameters into a trainable network. This allows models to learn reverberation-related patterns from time–frequency representations of speech. Input representation is one focus of this research. Convolutional neural networks (CNNs) can extract features for reverberation time estimation from the log energies of gammatone equivalent rectangular bandwidth (ERB) subbands (Gamper and Tashev, 2018). Phase and its variations have also been used to provide complementary information. These features have been compared in single-parameter and joint estimation of reverberation time and room volume (Ick et al., 2023). Energy-based representations describe variations in signal strength across time and frequency, whereas phase features provide information absent from magnitude representations. These studies examine which information in the input representation helps describe room acoustical properties and provide alternative inputs for learning-based estimation.
 
 <!-- END U012 -->
 
@@ -135,27 +135,39 @@ Deep learning subsequently emerged as a data-driven alternative. Gamper and Tash
 
 **中文原文**
 
-已有研究表明，去噪辅助学习有助于改善含噪条件下的盲 $T_{60}$ 估计。然而，晚期混响尾能量较弱，容易受到噪声掩蔽，为混响衰减信息的提取带来困难。这要求特征学习过程在抑制噪声干扰的同时，保留与混响衰减相关的时频信息。
+对时频表征的利用还涉及观测序列中的依赖关系。卷积循环神经网络（CRNN）将局部特征提取与时序建模结合，用于变长语音和动态声学条件下的在线估计（Deng 等，2020；Götz 等，2023）。变长输入对应观测时长的差异，动态条件则涉及录音过程中声学环境的变化，两者对时序信息的利用提出了不同需求。为进一步利用跨位置的上下文信息，纯注意力模型将全局依赖建模用于盲房间参数估计；BERP 则在共享编码器中结合注意力与卷积，用于多类房间参数的联合估计（Wang 等，2024；Wang 等，2025）。在 BERP 中，参数特定的预测器分别读取共享特征，通过独立的输出映射完成各参数预测。
 
 **English**
 
-Previous studies indicate that denoising-aided learning can improve blind $T_{60}$ estimation in noise. However, the late reverberation tail has low energy and is readily masked by noise, making it difficult to extract information about reverberation decay. Feature learning therefore needs to preserve time–frequency information associated with reverberation decay while suppressing noise interference.
+The use of time–frequency representations also involves dependencies within the observed sequence. Convolutional recurrent neural networks (CRNNs) combine local feature extraction with temporal modelling for online estimation from variable-length speech and under dynamic acoustic conditions (Deng et al., 2020; Götz et al., 2023). Variable-length inputs reflect differences in observation duration, whereas dynamic conditions involve changes in the acoustic environment during a recording. These two settings place different demands on the use of temporal information. Pure attention models use global dependency modelling to incorporate context across positions into blind room parameter estimation (Wang et al., 2024). BERP combines attention and convolutions in a shared encoder for joint estimation of multiple types of room parameters (Wang et al., 2025). In BERP, parameter-specific predictors each receive the shared features and use separate output mappings to predict the individual parameters.
 
 <!-- END U013 -->
 
-<!-- BEGIN U014 source-lines 28-28 -->
+<!-- BEGIN U199 source-lines 28-28 -->
 
 **中文原文**
 
-为此，我们构建一个共享时频 Conformer 特征提取网络的多任务框架 DACT-KAN，使去噪重建分支与 $T_{60}$ 回归分支并行读取共享特征。去噪辅助任务以无噪混响语音为目标，通过逐时频点重建监督参与共享特征的学习；$T_{60}$ 分支则通过多统计量池化聚合共享特征，并采用 Fourier-KAN 回归头完成从聚合特征到标量 $T_{60}$ 的非线性映射。
+针对噪声对混响线索的干扰，已有研究还通过提供去噪相关信息或引入重建监督来辅助参数估计。noise-aware 框架先估计无噪混响语音和噪声的幅度谱，再将二者与原始含噪幅度谱一同输入混响时间估计网络；训练时先预训练成分估计网络，随后联合优化两个网络（Zheng 等，2022）。通过这种组织方式，估计器能够同时利用原始观测与分离得到的成分信息。DAMTL 则在共享特征提取网络中联合学习去噪重建与 $T_{60}$ 回归，利用复数卷积和复数长短时记忆网络处理复频谱，将去噪作为参数估计的辅助任务（Zhang 等，2024）。在这一框架中，去噪重建以额外训练目标的形式参与共享特征的学习，回归分支则从该特征得到混响时间估计。两项研究分别强调成分信息的利用与共享重建监督，体现了去噪辅助学习的不同实现方式。本文沿用这一思路，围绕共享时频表征的构建及其到标量 $T_{60}$ 的回归映射展开网络设计。
 
 **English**
 
-To this end, we construct DACT-KAN, a multi-task framework with a shared time–frequency Conformer feature extraction network. Its denoising reconstruction branch and $T_{60}$ regression branch receive the shared features in parallel. The auxiliary denoising task targets noise-free reverberant speech and contributes to shared feature learning through reconstruction supervision at each time–frequency bin. The $T_{60}$ branch aggregates the shared features using multi-statistic pooling and employs a Fourier-KAN regression head to map the aggregated features nonlinearly to a scalar $T_{60}$.
+To address the interference of noise with reverberation cues, previous studies have also used denoising-related information or reconstruction supervision to aid parameter estimation. The noise-aware framework first estimates the magnitude spectra of noise-free reverberant speech and noise. These estimates, together with the original noisy magnitude spectrum, are then fed into the reverberation time estimation network. The component estimation network is pretrained before the two networks are jointly optimised (Zheng et al., 2022). This organisation allows the estimator to use both the original observation and information about the separated components. DAMTL jointly learns denoising reconstruction and $T_{60}$ regression in a shared feature extraction network. It uses complex-valued convolutions and complex-valued long short-term memory networks to process complex spectra, with denoising as an auxiliary task for parameter estimation (Zhang et al., 2024). In this framework, denoising reconstruction serves as an additional training objective that contributes to learning the shared features, from which the regression branch estimates reverberation time. The two studies emphasise the use of component information and shared reconstruction supervision, respectively. They illustrate different implementations of denoising-aided learning. Following this approach, we develop our network around shared time–frequency feature learning and the regression mapping from these features to a scalar $T_{60}$.
+
+<!-- END U199 -->
+
+<!-- BEGIN U014 source-lines 30-30 -->
+
+**中文原文**
+
+我们构建一个共享时频 Conformer 特征提取网络的多任务框架 DACT-KAN，使去噪重建分支与 $T_{60}$ 回归分支并行读取共享特征。去噪辅助任务以无噪混响语音为目标，通过逐时频点重建监督参与共享特征的学习；$T_{60}$ 分支则通过多统计量池化聚合共享特征，并采用 Fourier-KAN 回归头完成从聚合特征到标量 $T_{60}$ 的非线性映射。
+
+**English**
+
+We construct DACT-KAN, a multi-task framework with a shared time–frequency Conformer feature extraction network. Its denoising reconstruction branch and $T_{60}$ regression branch receive the shared features in parallel. The auxiliary denoising task targets noise-free reverberant speech and contributes to shared feature learning through reconstruction supervision at each time–frequency bin. The $T_{60}$ branch aggregates the shared features using multi-statistic pooling and employs a Fourier-KAN regression head to map the aggregated features nonlinearly to a scalar $T_{60}$.
 
 <!-- END U014 -->
 
-<!-- BEGIN U015 source-lines 30-30 -->
+<!-- BEGIN U015 source-lines 32-32 -->
 
 **中文原文**
 
@@ -167,23 +179,23 @@ The main contributions of this paper are as follows.
 
 <!-- END U015 -->
 
-<!-- BEGIN U016 source-lines 32-34 -->
+<!-- BEGIN U016 source-lines 34-36 -->
 
 **中文原文**
 
-1. 我们构建一个基于共享时频 Conformer 的去噪辅助盲 $T_{60}$ 估计框架，以 $T_{60}$ 回归为主任务、无噪混响语音重建为辅助任务，通过端到端联合训练共同优化共享特征提取网络。
+1. 我们构建一个基于共享时频 Conformer 的去噪辅助盲 $T_{60}$ 估计框架，通过 $T_{60}$ 回归与无噪混响语音重建的端到端联合训练，共同优化共享特征提取网络。
 2. 我们构建一个基于两层 Fourier-KAN 的 $T_{60}$ 回归头，将多统计量池化后的共享特征映射为标量 $T_{60}$。实验结果表明，在所考察的多任务设置下，该回归头相比参数量接近、dropout 概率相同的 MLP 回归头取得更低的估计误差。
 3. 我们在由仿真/真实 RIR 与已见/未见噪声构成的四个测试集上，与单任务基线及 BERP、DAMTL、noise-aware 等方法进行比较，并结合分 SNR、分 $T_{60}$ 区间的结果及消融实验，评估所提框架在不同测试条件下的估计表现。
 
 **English**
 
-1. We construct a denoising-aided blind $T_{60}$ estimation framework based on a shared time–frequency Conformer, with $T_{60}$ regression as the primary task and reconstruction of noise-free reverberant speech as the auxiliary task. End-to-end joint training optimises the shared feature extraction network using both tasks.
+1. We construct a denoising-aided blind $T_{60}$ estimation framework based on a shared time–frequency Conformer. The shared feature extraction network is optimised end to end through joint training for $T_{60}$ regression and reconstruction of noise-free reverberant speech.
 2. We construct a two-layer Fourier-KAN $T_{60}$ regression head that maps the shared features obtained through multi-statistic pooling to a scalar $T_{60}$. Experiments show that, in the multi-task setting examined, this head achieves lower estimation error than an MLP regression head with a similar number of parameters and the same dropout rate.
 3. We compare the proposed framework with a single-task baseline and methods including BERP, DAMTL, and noise-aware on four test sets covering simulated and measured RIRs and seen and unseen noise. We evaluate its estimation performance under different test conditions using results grouped by SNR and by $T_{60}$ interval, together with ablation experiments.
 
 <!-- END U016 -->
 
-<!-- BEGIN U017 source-lines 36-36 -->
+<!-- BEGIN U017 source-lines 38-38 -->
 
 **中文原文**
 
@@ -322,7 +334,7 @@ where $b(t)$ is a zero-mean stationary white-noise process with variance $\sigma
 **公式（中英共享） / Shared equation**
 
 $$
-\mathbb{E}\{|h(t)|^{2}\} = \sigma_b^{2}\,e^{-2\delta t}, \tag{3}
+\mathbb{E}\{|h(t)|^{2}\} = \sigma_b^{2}\,e^{-2\delta t}. \tag{3}
 $$
 
 <!-- END U029 -->
@@ -417,7 +429,7 @@ The denoising branch reconstructs the spectrum using magnitude masking and compl
 
 <!-- BEGIN U039 source-lines 88-88 -->
 
-![图 1　整体多任务框架](../figures/ch3/proposed_multitask_framework_v7.png)
+![图 1　整体多任务框架](../figures/ch3/proposed_multitask_framework_v8.png)
 
 *共享图件；中英文图注见下一对应块。 / Shared image; bilingual caption follows.*
 
@@ -504,11 +516,11 @@ $$
 
 **中文原文**
 
-如图 2 上方所示，编码器依次进行通道投影、膨胀稠密编码与频率下采样（Cao 等，2022），具体卷积配置见表 2。输入首先映射至 $C$ 个特征通道。图 2 下方的稠密块中，每层将块输入与此前各层输出沿通道拼接，生成 $C$ 通道特征，块最终返回最后一层的输出。块内频率膨胀率为 $1$，并通过补零保持时频尺寸。各卷积后接实例归一化与参数化 ReLU（PReLU）。末端卷积仅沿频率轴下采样，得到编码器输出：
+如图 2 上方所示，编码器依次进行通道投影、膨胀稠密编码与频率下采样（Cao 等，2022）。输入首先映射至 $C$ 个特征通道。图 2 下方的稠密块中，每层将块输入与此前各层输出沿通道拼接，生成 $C$ 通道特征，块最终返回最后一层的输出。块内频率膨胀率为 $1$，并通过补零保持时频尺寸。各卷积后接实例归一化与参数化 ReLU（PReLU）。末端卷积仅沿频率轴下采样，得到编码器输出：
 
 **English**
 
-As shown in the upper part of Fig. 2, the encoder performs channel projection, dilated dense encoding and frequency downsampling (Cao et al., 2022); the convolution settings are given in Table 2. The input is first mapped to $C$ feature channels. Within the dense block shown in the lower part of Fig. 2, each layer concatenates the block input and all preceding layer outputs along the channel dimension and produces $C$-channel features. The block returns the output of its final layer. The frequency dilation rate is $1$, and zero-padding preserves the time–frequency dimensions within the block. Each convolution is followed by instance normalisation and a parametric ReLU (PReLU) activation. The final convolution downsamples only along the frequency axis, yielding the encoder output:
+As shown in the upper part of Fig. 2, the encoder performs channel projection, dilated dense encoding and frequency downsampling (Cao et al., 2022). The input is first mapped to $C$ feature channels. Within the dense block shown in the lower part of Fig. 2, each layer concatenates the block input and all preceding layer outputs along the channel dimension and produces $C$-channel features. The block returns the output of its final layer. The frequency dilation rate is $1$, and zero-padding preserves the time–frequency dimensions within the block. Each convolution is followed by instance normalisation and a parametric ReLU (PReLU) activation. The final convolution downsamples only along the frequency axis, yielding the encoder output:
 
 <!-- END U046 -->
 
@@ -610,7 +622,7 @@ $$
 \mathbf Z_4
 &=\mathbf Z_3+\tfrac12\operatorname{FFN}_2(\mathbf Z_3),\\
 \mathcal C(\mathbf Z)
-&=\operatorname{LN}_{\mathrm{out}}(\mathbf Z_4).
+&=\operatorname{LN}_{\mathrm{out}}(\mathbf Z_4),
 \end{aligned} \tag{8}
 $$
 
@@ -624,7 +636,7 @@ $$
 
 **English**
 
-Here, $\mathrm{FFN}_1$ and $\mathrm{FFN}_2$ are pre-normalised position-wise feed-forward modules with Swish activations. Both feed-forward residual branches are scaled by $1/2$, forming a Macaron-style structure. $\mathrm{MHSA}$ is a multi-head self-attention module with Shaw-style relative positional encoding (Shaw et al., 2018), and $\mathrm{Conv}$ is a depthwise separable one-dimensional convolution module with a gated linear unit and batch normalisation. Both $\mathrm{MHSA}$ and $\mathrm{Conv}$ have layer normalisation at their inputs, and $\mathrm{LN}_{\mathrm{out}}$ denotes the final layer normalisation.
+where $\mathrm{FFN}_1$ and $\mathrm{FFN}_2$ are pre-normalised position-wise feed-forward modules with Swish activations. Both feed-forward residual branches are scaled by $1/2$, forming a Macaron-style structure. $\mathrm{MHSA}$ is a multi-head self-attention module with Shaw-style relative positional encoding (Shaw et al., 2018), and $\mathrm{Conv}$ is a depthwise separable one-dimensional convolution module with a gated linear unit and batch normalisation. Both $\mathrm{MHSA}$ and $\mathrm{Conv}$ have layer normalisation at their inputs, and $\mathrm{LN}_{\mathrm{out}}$ denotes the final layer normalisation.
 
 <!-- END U057 -->
 
@@ -703,7 +715,7 @@ As shown in Fig. 4(a), the $T_{60}$ regression branch maps the shared time–fre
 $$
 \overline F_{c,f}
 =
-\frac{1}{T}\sum_{t=1}^{T}F^{(N)}_{c,t,f}, \tag{9}
+\frac{1}{T}\sum_{t=1}^{T}F^{(N)}_{c,t,f}. \tag{9}
 $$
 
 <!-- END U064 -->
@@ -854,7 +866,7 @@ $$
 
 **English**
 
-Here, $x$ is the scalar input to the edge function, and $K_\ell$ is the Fourier expansion order of layer $\ell$. The index $k$ takes the fixed integer values $1,\ldots,K_\ell$. The learnable coefficients $a_{jik}^{(\ell)}$ and $c_{jik}^{(\ell)}$ weight the cosine and sine terms, respectively.
+where $x$ is the scalar input to the edge function, and $K_\ell$ is the Fourier expansion order of layer $\ell$. The index $k$ takes the fixed integer values $1,\ldots,K_\ell$. The learnable coefficients $a_{jik}^{(\ell)}$ and $c_{jik}^{(\ell)}$ weight the cosine and sine terms, respectively.
 
 <!-- END U075 -->
 
@@ -930,7 +942,7 @@ where $\mathbf w_{\mathrm o}$ and $b_{\mathrm o}$ are the output-layer parameter
 
 <!-- BEGIN U081 source-lines 263-263 -->
 
-![图 4　T60 回归分支及 Fourier-KAN 边函数](../figures/ch3/t60_branch_v9.png)
+![图 4　混响时间回归分支及 Fourier-KAN 边函数](../figures/ch3/t60_branch_v10.png)
 
 *共享图件；中英文图注见下一对应块。 / Shared image; bilingual caption follows.*
 
@@ -964,11 +976,11 @@ where $\mathbf w_{\mathrm o}$ and $b_{\mathrm o}$ are the output-layer parameter
 
 **中文原文**
 
-去噪解码分支接收共享时频特征 $\mathbf F^{(N)}$，以无噪混响语音 $\tilde s(t)=s(t)\ast h(t)$ 为重建目标，为共享特征提取网络提供辅助监督。目标波形与含噪输入共用由输入计算的能量归一化系数（见式 (5)），并采用 §3.2 中相同的短时傅里叶变换与功率压缩处理。以下将输入压缩复谱记为 $\mathbf Y$，目标压缩复谱记为 $\tilde S$。
+去噪解码分支接收共享时频特征 $\mathbf F^{(N)}$，以 §2.1 中无噪混响语音的离散时间形式 $r[n]$ 为重建目标，为共享特征提取网络提供辅助监督。目标波形采用式 (5) 中由含噪输入计算的归一化系数 $c$，得到归一化目标 $\tilde r[n]=c\,r[n]$。对其采用 §3.2 中相同的短时傅里叶变换与功率压缩处理，得到目标压缩复谱 $\mathbf R$；输入压缩复谱仍记为 $\mathbf Y$。
 
 **English**
 
-The denoising decoder branch receives the shared time–frequency features $\mathbf F^{(N)}$ and uses noise-free reverberant speech $\tilde s(t)=s(t)\ast h(t)$ as the reconstruction target, providing auxiliary supervision for the shared feature extraction network. The target waveform and noisy input share the energy normalisation coefficient computed from the input (Eq. (5)) and undergo the same STFT and power-law compression described in Section 3.2. Below, $\mathbf Y$ denotes the compressed complex input spectrum, and $\tilde S$ denotes the compressed complex target spectrum.
+The denoising decoder branch receives the shared time–frequency features $\mathbf F^{(N)}$ and uses $r[n]$, the discrete-time form of the noise-free reverberant speech defined in Section 2.1, as its reconstruction target, providing auxiliary supervision for the shared feature extraction network. The target waveform is normalised as $\tilde r[n]=c\,r[n]$, using the coefficient $c$ computed from the noisy input in Eq. (5). Applying the same STFT and power-law compression described in Section 3.2 yields the compressed complex target spectrum $\mathbf R$; the compressed complex input spectrum remains denoted by $\mathbf Y$.
 
 <!-- END U084 -->
 
@@ -1052,7 +1064,7 @@ $$
 
 **English**
 
-Here, $\odot$ denotes element-wise multiplication, $\angle\mathbf Y$ is the input phase, and the predicted compressed complex spectrum is $\hat{\mathbf Y}=\hat Y_{\mathrm{re}}+j\hat Y_{\mathrm{im}}$.
+where $\odot$ denotes element-wise multiplication, $\angle\mathbf Y$ is the input phase, and the predicted compressed complex spectrum is $\hat{\mathbf Y}=\hat Y_{\mathrm{re}}+j\hat Y_{\mathrm{im}}$.
 
 <!-- END U090 -->
 
@@ -1060,11 +1072,11 @@ Here, $\odot$ denotes element-wise multiplication, $\angle\mathbf Y$ is the inpu
 
 **中文原文**
 
-上述乘法与残差相加均在功率压缩后的复谱域进行。对 $\hat{\mathbf Y}$ 的幅度进行功率反压缩，再经逆短时傅里叶变换得到去噪波形 $\hat s(t)$。预测复谱及波形与相应目标之间的重建误差，通过 §3.6 定义的联合损失参与网络优化。
+上述乘法与残差相加均在功率压缩后的复谱域进行。对 $\hat{\mathbf Y}$ 的幅度进行功率反压缩，再经逆短时傅里叶变换得到归一化尺度下的去噪混响波形 $\hat r[n]$。预测复谱及波形与相应目标之间的重建误差，通过 §3.6 定义的联合损失参与网络优化。
 
 **English**
 
-Both the multiplication and residual addition are performed in the power-compressed complex spectral domain. The power-law compression of the magnitude of $\hat{\mathbf Y}$ is first inverted. The iSTFT is then applied to obtain the denoised waveform $\hat s(t)$. Reconstruction errors for the predicted spectrum and waveform, each relative to its corresponding target, contribute to network optimisation through the joint loss defined in Section 3.6.
+Both the multiplication and residual addition are performed in the power-compressed complex spectral domain. The power-law compression of the magnitude of $\hat{\mathbf Y}$ is first inverted. The iSTFT is then applied to obtain the denoised reverberant waveform $\hat r[n]$ on the normalised amplitude scale. Reconstruction errors for the predicted spectrum and waveform, each relative to its corresponding target, contribute to network optimisation through the joint loss defined in Section 3.6.
 
 <!-- END U091 -->
 
@@ -1161,7 +1173,7 @@ The denoising loss combines real/imaginary-part and magnitude losses in the comp
 **公式（中英共享） / Shared equation**
 
 $$
-\mathcal{L}_{\text{den}} = w_{ri}\,\mathcal{L}_{ri} + w_{mag}\,\mathcal{L}_{mag} + w_{time}\,\mathcal{L}_{time}, \tag{20}
+\mathcal{L}_{\text{den}} = w_{\mathrm{ri}}\,\mathcal{L}_{\mathrm{ri}} + w_{\mathrm{mag}}\,\mathcal{L}_{\mathrm{mag}} + w_{\mathrm{time}}\,\mathcal{L}_{\mathrm{time}}, \tag{20}
 $$
 
 <!-- END U100 -->
@@ -1170,11 +1182,11 @@ $$
 
 **中文原文**
 
-其中，$\mathcal{L}_{ri}$ 为预测压缩复谱与目标 $\tilde{S}$ 的实部均方误差与虚部均方误差之和，$\mathcal{L}_{mag}$ 为二者幅度的均方误差；$\mathcal{L}_{time}$ 为反压缩及 iSTFT 后的去噪波形 $\hat s$ 与归一化目标 $c\,\tilde s$ 之间的平均绝对误差。
+其中，$\mathcal{L}_{\mathrm{ri}}$ 为预测压缩复谱 $\hat{\mathbf Y}$ 与目标 $\mathbf R$ 的实部均方误差与虚部均方误差之和，$\mathcal{L}_{\mathrm{mag}}$ 为二者幅度的均方误差；$\mathcal{L}_{\mathrm{time}}$ 为反压缩及 iSTFT 后的去噪波形 $\hat r[n]$ 与归一化目标 $\tilde r[n]$ 之间的平均绝对误差。
 
 **English**
 
-Here, $\mathcal{L}_{ri}$ is the sum of the real-part and imaginary-part mean square errors between the predicted compressed complex spectrum and the target $\tilde{S}$, and $\mathcal{L}_{mag}$ is the mean square error between their magnitudes. The time-domain loss $\mathcal{L}_{time}$ is the mean absolute error between the denoised waveform $\hat s$ and the normalised target $c\,\tilde s$, with $\hat s$ obtained after inverse compression and the iSTFT.
+where $\mathcal{L}_{\mathrm{ri}}$ is the sum of the real-part and imaginary-part mean squared errors between the predicted compressed complex spectrum $\hat{\mathbf Y}$ and the target $\mathbf R$, and $\mathcal{L}_{\mathrm{mag}}$ is the mean squared error between their magnitudes. The time-domain loss $\mathcal{L}_{\mathrm{time}}$ is the mean absolute error between the denoised waveform $\hat r[n]$, obtained after inverse compression and the iSTFT, and the normalised target $\tilde r[n]$.
 
 <!-- END U101 -->
 
@@ -1197,9 +1209,9 @@ To reduce the difference in numerical scale between the denoising and $T_{60}$ l
 $$
 \begin{aligned}
 m_{q,1}&=\operatorname{stopgrad}(\mathcal{L}_{q,1}),\\
-m_{q,u}&=\rho\,m_{q,u-1}+(1-\rho)\operatorname{stopgrad}(\mathcal{L}_{q,u}),\qquad u>1,\\
-\mathcal{L}_{q,u}^{*}&=\frac{\mathcal{L}_{q,u}}{m_{q,u}+\varepsilon_{\mathrm{EMA}}}.
-\end{aligned}
+m_{q,u}&=\rho\,m_{q,u-1}+(1-\rho)\operatorname{stopgrad}(\mathcal{L}_{q,u}),\; u>1,\\
+\mathcal{L}_{q,u}^{*}&=\frac{\mathcal{L}_{q,u}}{m_{q,u}+\varepsilon_{\mathrm{EMA}}},
+\end{aligned} \tag{21}
 $$
 
 <!-- END U103 -->
@@ -1233,7 +1245,7 @@ The total loss is
 **公式（中英共享） / Shared equation**
 
 $$
-\mathcal{L}(\boldsymbol{\theta}) = \mathcal{L}_{\text{den}}^{*}(\boldsymbol{\theta}) + \alpha\,\mathcal{L}_{T_{60}}^{*}(\boldsymbol{\theta}), \tag{21}
+\mathcal{L}(\boldsymbol{\theta}) = \mathcal{L}_{\text{den}}^{*}(\boldsymbol{\theta}) + \alpha\,\mathcal{L}_{T_{60}}^{*}(\boldsymbol{\theta}), \tag{22}
 $$
 
 <!-- END U106 -->
@@ -1296,11 +1308,15 @@ At inference, the sigmoid output is denormalised using the inverse of Eq. (18), 
 
 **中文原文**
 
-训练和验证的干净语音来自 WSJ0-SI84（Paul 和 Baker，1992），测试语音来自 TIMIT（Garofolo 等，1993）；训练及已见噪声条件使用 DNS-Challenge 2020（Reddy 等，2020）的环境噪声，未见噪声来自 NOISEX-92（Varga 和 Steeneken，1993）。仿真 RIR 采用 image-source 法生成；训练和验证使用的实测 RIR 来自 OpenAIR、REVERB Challenge 与 RWCP，由 OpenSLR28 提供，测试使用的实测 RIR 来自 ACE Challenge。
+训练和验证的干净语音来自 WSJ0-SI84（Paul 和 Baker，1992），测试语音来自 TIMIT（Garofolo 等，1993）；训练及已见噪声条件使用 DNS-Challenge 2020（Reddy 等，2020）的环境噪声，未见噪声来自 NOISEX-92（Varga 和 Steeneken，1993）。
+
+仿真 RIR 采用 image-source 法生成。实测 RIR 来自 OpenAIR、ACE Challenge 与 OpenSLR28（后者汇集了 RWCP 声场数据库、2014 REVERB Challenge 数据库和 Aachen Impulse Response (AIR) 数据库中的实测 RIR）。所有 RIR 跨来源混合后按房间划分至训练集、验证集与测试集，确保各划分集合之间无共享房间，从而避免房间级 RIR 泄漏。
 
 **English**
 
-Clean speech for training and validation is drawn from WSJ0-SI84 (Paul and Baker, 1992), and test speech is drawn from TIMIT (Garofolo et al., 1993). Environmental noise from DNS-Challenge 2020 (Reddy et al., 2020) is used for training and seen-noise conditions, while unseen noise is drawn from NOISEX-92 (Varga and Steeneken, 1993). Simulated RIRs are generated using the image-source method. Measured RIRs for training and validation are from OpenAIR, REVERB Challenge, and RWCP, provided through OpenSLR28; measured test RIRs are from the ACE Challenge.
+Clean speech for training and validation is drawn from WSJ0-SI84 (Paul and Baker, 1992), and test speech is drawn from TIMIT (Garofolo et al., 1993). Environmental noise from DNS-Challenge 2020 (Reddy et al., 2020) is used for training and seen-noise conditions, while unseen noise is drawn from NOISEX-92 (Varga and Steeneken, 1993).
+
+Simulated RIRs are generated using the image-source method. Measured RIRs are drawn from OpenAIR, the ACE Challenge, and OpenSLR28—which aggregates real RIRs from the RWCP sound scene database, the 2014 REVERB Challenge database, and the Aachen Impulse Response (AIR) database. All RIRs are pooled across sources and partitioned by room into the training, validation, and test sets, ensuring that no room is shared across splits and preventing room-level RIR leakage.
 
 <!-- END U112 -->
 
@@ -1434,11 +1450,11 @@ Figure 6(a) shows the $T_{60}$ distribution of the combined training and validat
 
 **中文原文**
 
-本文选取 BERP、DAMTL 和 noise-aware 三种方法作为对照，在第 4.1 节的四个测试集上比较其 $T_{60}$ 估计性能。各方法保存的测试结果对应相同的样本标识、$T_{60}$ 真值与 SNR 条件。
+本文在第 4.1 节所述的四个测试集上，将所提模型的 $T_{60}$ 估计性能与 BERP、DAMTL 和 noise-aware 方法进行比较。各方法的测试预测按样本标识、$T_{60}$ 真值及名义 SNR 标签配对。
 
 **English**
 
-We compare the $T_{60}$ estimation performance of the proposed model with that of BERP, DAMTL, and noise-aware on the four test sets described in Section 4.1. The saved test results of all methods correspond to the same sample identifiers, ground-truth $T_{60}$ values, and SNR conditions.
+We compare the $T_{60}$ estimation performance of the proposed model with that of BERP, DAMTL, and the noise-aware method on the four test sets described in Section 4.1. Test predictions are paired by sample identifier, ground-truth $T_{60}$, and nominal SNR label.
 
 <!-- END U123 -->
 
@@ -1458,11 +1474,11 @@ BERP (Wang et al., 2025) is a general framework for blind room parameter estimat
 
 **中文原文**
 
-DAMTL（Zhang 等，2024）以去噪为辅助任务，通过联合学习去噪重建与 $T_{60}$ 估计提高含噪条件下的估计精度。该方法是比较去噪辅助多任务框架的直接参照。其归档训练记录采用批大小 16、初始学习率 $5\times10^{-4}$，最多训练 100 个 epoch，并依据验证集 $T_{60}$ 损失选择检查点。
+DAMTL（Zhang 等，2024）以去噪为辅助任务，通过联合学习去噪重建与 $T_{60}$ 估计提高含噪条件下的估计精度。该方法是比较去噪辅助多任务框架的直接参照。
 
 **English**
 
-DAMTL (Zhang et al., 2024) uses denoising as an auxiliary task and jointly learns denoising reconstruction and $T_{60}$ estimation to improve estimation accuracy in noise. It is a direct baseline for comparison with the proposed denoising-aided multi-task framework. The archived training records for this baseline document a batch size of 16, an initial learning rate of $5\times10^{-4}$, a maximum of 100 epochs, and checkpoint selection based on the validation $T_{60}$ loss.
+DAMTL (Zhang et al., 2024) uses denoising as an auxiliary task and jointly learns denoising reconstruction and $T_{60}$ estimation to improve estimation accuracy in noise. It is a direct baseline for comparison with the proposed denoising-aided multi-task framework.
 
 <!-- END U125 -->
 
@@ -1519,7 +1535,7 @@ The single-task Fourier-KAN baseline retains the same feature extraction network
 **公式（中英共享） / Shared equation**
 
 $$
-\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{T}_{60,i}-T_{60,i})^{2}}, \tag{22}
+\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\hat{T}_{60,i}-T_{60,i})^{2}}, \tag{23}
 $$
 
 <!-- END U130 -->
@@ -1553,7 +1569,7 @@ where $N$ is the number of samples, and $\hat{T}_{60,i}$ and $T_{60,i}$ are the 
 **公式（中英共享） / Shared equation**
 
 $$
-\mathrm{MAE}=\frac{1}{N}\sum_{i=1}^{N}|\hat{T}_{60,i}-T_{60,i}|, \tag{23}
+\mathrm{MAE}=\frac{1}{N}\sum_{i=1}^{N}|\hat{T}_{60,i}-T_{60,i}|. \tag{24}
 $$
 
 <!-- END U133 -->
@@ -1587,7 +1603,7 @@ Both RMSE and MAE are reported in milliseconds; lower values indicate smaller es
 **公式（中英共享） / Shared equation**
 
 $$
-r=\frac{\sum_{i=1}^{N}(\hat{T}_{60,i}-\bar{\hat{T}}_{60})(T_{60,i}-\bar{T}_{60})}{\sqrt{\sum_{i=1}^{N}(\hat{T}_{60,i}-\bar{\hat{T}}_{60})^{2}}\sqrt{\sum_{i=1}^{N}(T_{60,i}-\bar{T}_{60})^{2}}}, \tag{24}
+r=\frac{\sum_{i=1}^{N}(\hat{T}_{60,i}-\bar{\hat{T}}_{60})(T_{60,i}-\bar{T}_{60})}{\sqrt{\sum_{i=1}^{N}(\hat{T}_{60,i}-\bar{\hat{T}}_{60})^{2}}\sqrt{\sum_{i=1}^{N}(T_{60,i}-\bar{T}_{60})^{2}}}, \tag{25}
 $$
 
 <!-- END U136 -->
@@ -1621,7 +1637,7 @@ where $\bar{\hat{T}}_{60}$ and $\bar{T}_{60}$ are the sample means of the estima
 **公式（中英共享） / Shared equation**
 
 $$
-R^{2}=1-\frac{\sum_{i=1}^{N}(\hat{T}_{60,i}-T_{60,i})^{2}}{\sum_{i=1}^{N}(T_{60,i}-\bar{T}_{60})^{2}}. \tag{25}
+R^{2}=1-\frac{\sum_{i=1}^{N}(\hat{T}_{60,i}-T_{60,i})^{2}}{\sum_{i=1}^{N}(T_{60,i}-\bar{T}_{60})^{2}}. \tag{26}
 $$
 
 <!-- END U139 -->
@@ -1796,13 +1812,13 @@ Dil. Dense denotes a four-layer dilated dense block with temporal dilation rates
 
 时间与频率 Conformer 均采用 64 维特征、4 个注意力头、前馈扩展因子 4 和大小为 31 的一维深度卷积核。Conformer 注意力与前馈模块的 dropout 概率为 0.2，每层 Fourier-KAN 后的 dropout 概率为 0.1。
 
-Fourier-KAN 各层的正弦和余弦系数采用零均值高斯初始化，标准差为 $1/\sqrt{d_{\ell-1}K_\ell}$，输出偏置初始化为零。去噪损失子权重为 $(w_{ri},w_{mag},w_{time})=(0.1,0.9,0.2)$，主模型的 $T_{60}$ 损失权重设为 $\alpha=0.05$。
+Fourier-KAN 各层的正弦和余弦系数采用零均值高斯初始化，标准差为 $1/\sqrt{d_{\ell-1}K_\ell}$，输出偏置初始化为零。去噪损失子权重为 $(w_{\mathrm{ri}},w_{\mathrm{mag}},w_{\mathrm{time}})=(0.1,0.9,0.2)$，主模型的 $T_{60}$ 损失权重设为 $\alpha=0.05$。
 
 **English**
 
 Both the temporal and frequency Conformers use a feature dimension of 64, four attention heads, a feed-forward expansion factor of 4, and a depthwise one-dimensional convolution kernel size of 31. The dropout rate is 0.2 in the Conformer attention and feed-forward modules and 0.1 after each Fourier-KAN layer.
 
-The sine and cosine coefficients in each Fourier-KAN layer are initialised from a zero-mean Gaussian distribution with standard deviation $1/\sqrt{d_{\ell-1}K_\ell}$, and the output biases are initialised to zero. The denoising loss component weights are $(w_{ri},w_{mag},w_{time})=(0.1,0.9,0.2)$, and the $T_{60}$ loss weight is set to $\alpha=0.05$ for the main model.
+The sine and cosine coefficients in each Fourier-KAN layer are initialised from a zero-mean Gaussian distribution with standard deviation $1/\sqrt{d_{\ell-1}K_\ell}$, and the output biases are initialised to zero. The denoising loss component weights are $(w_{\mathrm{ri}},w_{\mathrm{mag}},w_{\mathrm{time}})=(0.1,0.9,0.2)$, and the $T_{60}$ loss weight is set to $\alpha=0.05$ for the main model.
 
 <!-- END U149 -->
 
@@ -2062,7 +2078,7 @@ Under both seen- and unseen-noise conditions, all four methods have higher RMSE 
 
 <!-- BEGIN U168 source-lines 522-522 -->
 
-![图 8　四个测试集上不同 T60 区间的 RMSE](figs/ch5_curves/t60_test1_4_v4.png)
+![图 8　四个测试集上不同混响时间区间的 RMSE](figs/ch5_curves/t60_test1_4_v4.png)
 
 *共享图件；中英文图注见下一对应块。 / Shared image; bilingual caption follows.*
 
@@ -2122,9 +2138,9 @@ To examine estimation error distributions for individual RIRs, we select three s
 
 | 编号 | RIR 类型 | 来源及场景 | 参考 $T_{60}$（s） | 样本数 |
 |---|---|---|---:|---:|
-| Room 1 | 仿真 | ACE_sim | 0.207 | 15 |
-| Room 2 | 仿真 | ACE_sim | 0.673 | 11 |
-| Room 3 | 仿真 | ACE_sim | 1.372 | 16 |
+| Room 1 | 仿真 | simulated RIR | 0.207 | 15 |
+| Room 2 | 仿真 | simulated RIR | 0.673 | 11 |
+| Room 3 | 仿真 | simulated RIR | 1.372 | 16 |
 | Room 4 | 实测 | AIR，会议室 | 0.303 | 13 |
 | Room 5 | 实测 | RWCP，会议室测量组 | 0.638 | 18 |
 | Room 6 | 实测 | AIR，楼梯间 | 1.133 | 11 |
@@ -2133,9 +2149,9 @@ To examine estimation error distributions for individual RIRs, we select three s
 
 | Room | RIR type | Source and scene | Reference $T_{60}$ (s) | Samples |
 |---|---|---|---:|---:|
-| Room 1 | Simulated | ACE_sim | 0.207 | 15 |
-| Room 2 | Simulated | ACE_sim | 0.673 | 11 |
-| Room 3 | Simulated | ACE_sim | 1.372 | 16 |
+| Room 1 | Simulated | simulated RIR | 0.207 | 15 |
+| Room 2 | Simulated | simulated RIR | 0.673 | 11 |
+| Room 3 | Simulated | simulated RIR | 1.372 | 16 |
 | Room 4 | Measured | AIR, meeting room | 0.303 | 13 |
 | Room 5 | Measured | RWCP, meeting-room measurement group | 0.638 | 18 |
 | Room 6 | Measured | AIR, stairway | 1.133 | 11 |
@@ -2146,11 +2162,11 @@ To examine estimation error distributions for individual RIRs, we select three s
 
 **中文原文**
 
-注：Room 1–6 为本文案例编号，每个案例采用一条固定 RIR。样本数为对应的含噪混响测试样本数，各方法使用相同样本。
+注：Room 1–6 为本文案例编号，每个案例采用一条固定 RIR。AIR 和 RWCP 是 OpenSLR28 中相应实测 RIR 的原始数据库。样本数为对应的含噪混响测试样本数，各方法使用相同样本。
 
 **English**
 
-Note: Room 1–6 are case identifiers used in this study. Each case uses one fixed RIR. Counts refer to the corresponding noisy reverberant test samples; all methods use the same samples within each case.
+Note: Room 1–6 are case identifiers used in this study. Each case uses one fixed RIR. AIR and RWCP identify the original databases for the corresponding measured RIRs in OpenSLR28. Counts refer to the corresponding noisy reverberant test samples; all methods use the same samples within each case.
 
 <!-- END U194 -->
 
@@ -2180,7 +2196,7 @@ For the two long-reverberation cases, Rooms 3 and 6, all four methods have negat
 
 <!-- BEGIN U197 source-lines 562-562 -->
 
-![图 9　六个选定 RIR 案例的 T60 估计误差分布](figs/ch5_curves/case_study_boxplot_v2.png)
+![图 9　六个选定 RIR 案例的混响时间估计误差分布](figs/ch5_curves/case_study_boxplot_v2.png)
 
 *共享图件；中英文图注见下一对应块。 / Shared image; bilingual caption follows.*
 
@@ -2224,7 +2240,7 @@ For the two long-reverberation cases, Rooms 3 and 6, all four methods have negat
 
 <!-- BEGIN U172 source-lines 529-529 -->
 
-![图 10　不同 T60 损失权重下的 RMSE 和 MAE](figs/ch5_curves/t60_weight_sensitivity_v1.png)
+![图 10　不同混响时间估计损失权重下的 RMSE 和 MAE](figs/ch5_curves/t60_weight_sensitivity_v1.png)
 
 *共享图件；中英文图注见下一对应块。 / Shared image; bilingual caption follows.*
 
@@ -2272,7 +2288,7 @@ For the two long-reverberation cases, Rooms 3 and 6, all four methods have negat
 
 | Configuration | 头参数量（K） | RMSE ↓ | MAE ↓ | PCC ↑ | $R^{2}$ ↑ |
 |---|---:|---:|---:|---:|---:|
-| T60-only (MLP) | 86.529 | 108.99 | 66.29 | 0.9474 | 0.8972 |
+| Single-task (MLP) | 86.529 | 108.99 | 66.29 | 0.9474 | 0.8972 |
 | Denoising-aided (MLP) | 86.529 | 97.24 | 59.54 | 0.9590 | 0.9179 |
 | Denoising-aided (Fourier-KAN) | 86.369 | **92.32** | **55.08** | **0.9630** | **0.9262** |
 
@@ -2280,7 +2296,7 @@ For the two long-reverberation cases, Rooms 3 and 6, all four methods have negat
 
 | Configuration | Head parameters (K) | RMSE ↓ | MAE ↓ | PCC ↑ | $R^{2}$ ↑ |
 |---|---:|---:|---:|---:|---:|
-| T60-only (MLP) | 86.529 | 108.99 | 66.29 | 0.9474 | 0.8972 |
+| Single-task (MLP) | 86.529 | 108.99 | 66.29 | 0.9474 | 0.8972 |
 | Denoising-aided (MLP) | 86.529 | 97.24 | 59.54 | 0.9590 | 0.9179 |
 | Denoising-aided (Fourier-KAN) | 86.369 | **92.32** | **55.08** | **0.9630** | **0.9262** |
 
@@ -2290,11 +2306,11 @@ For the two long-reverberation cases, Rooms 3 and 6, all four methods have negat
 
 **中文原文**
 
-注：括号内表示回归头类型；T60-only 表示仅进行 $T_{60}$ 估计训练，Denoising-aided 表示加入去噪辅助任务。
+注：括号内表示回归头类型；Single-task 表示仅进行 $T_{60}$ 估计训练，Denoising-aided 表示加入去噪辅助任务。
 
 **English**
 
-Note: Parentheses indicate the regression head type. T60-only denotes training solely for $T_{60}$ estimation, and Denoising-aided denotes the inclusion of the denoising auxiliary task.
+Note: Parentheses indicate the regression head type. Single-task denotes training solely for $T_{60}$ estimation, and Denoising-aided denotes the inclusion of the denoising auxiliary task.
 
 <!-- END U177 -->
 
